@@ -110,7 +110,8 @@ def norm_dist(tokens):
 
 def clean_title(t):
     t = re.split(r",,", t)[0]
-    return re.sub(r"[,\s]+$", "", t).strip()
+    t = re.sub(r"[,\s]+$", "", t)
+    return re.sub(r",\s*\d+$", "", t).strip()  # '이순신트레일런,46' 같은 꼬리 숫자 제거
 
 
 def pick_color(title, location, idx):
@@ -220,6 +221,7 @@ def build_event(r, idx):
         notes.append(f"출처에 접수 마감일({rend})이 대회일보다 늦게 적혀 있어 대회 전날로 표시했어요.")
         rend = nd
     if rs > rend:
+        notes.append(f"출처에 접수 시작일({rs})이 마감일({rend})보다 늦게 적혀 있어요. 공식 페이지에서 꼭 확인하세요.")
         rs = rend
     t = norm_time(r["time"])
     return {
