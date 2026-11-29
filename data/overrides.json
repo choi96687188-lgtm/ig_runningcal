@@ -1,0 +1,318 @@
+{
+  "_comment": "코리아런 대회 번호별로 손으로 확인한 값을 적는 파일이에요. 여기 적은 값이 자동 수집 값보다 우선해요. color=썸네일 색, isFeatured=★ 대형 행사, verified=official|partial|none, official=확인한 공식 페이지, note=상세 페이지 안내 문구",
+  "_featuredKeywords": [
+    "서울마라톤",
+    "대구마라톤",
+    "JTBC",
+    "춘천마라톤",
+    "위런"
+  ],
+  "41626": {
+    "color": "#0A2A66",
+    "isFeatured": true,
+    "registrationStart": "2026-05-18",
+    "registrationEnd": "2026-06-03",
+    "location": "광화문광장 (풀코스) · 잠실종합운동장 (10km)",
+    "official": "https://seoul-marathon.com/90",
+    "note": "공식 기준 우선 접수는 5.18~5.22, 본 접수는 6.1~6.3이었어요. 집결 장소는 '예정'이에요. (코리아런에는 6.8~6.18로 적혀 있어요.)",
+    "verified": "official"
+  },
+  "41627": {
+    "color": "#0096C7",
+    "registrationStart": "2026-11-01",
+    "registrationEnd": "2026-11-04",
+    "official": "https://badarun.co.kr/",
+    "note": "공식: 11월 1일 10시부터 선착순 9,500명 접수, 11월 4일 마감 안내가 올라와 있어요. (코리아런에는 2027년 2월 접수로 적혀 있어요.)",
+    "verified": "official"
+  },
+  "41631": {
+    "color": "#5B7DB1",
+    "registrationStart": "2026-11-23",
+    "official": "https://dkrun.co.kr/",
+    "verified": "partial",
+    "note": "공식: 11월 23일 10시부터 3,000명 선착순 접수예요. 마감일은 공식 사이트에서 찾지 못해 코리아런 기준(1월 10일)으로 두었어요."
+  },
+  "41642": {
+    "color": "#3F5E3A",
+    "fee": "30,100원",
+    "registrationUrl": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=335",
+    "official": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=335",
+    "verified": "partial",
+    "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정)."
+  },
+  "41710": {
+    "color": "#0B3D91",
+    "registrationStart": "2026-08-24",
+    "registrationEnd": "2026-08-24",
+    "official": "http://www.busanmarathon.com/",
+    "note": "공식: 8월 24일 10시부터 선착순 마감이었어요. 마감일은 따로 적혀 있지 않아요. (코리아런에는 8월 1일~16일로 적혀 있어요.)",
+    "verified": "official"
+  },
+  "41720": {
+    "color": "#2E5E8C",
+    "official": "http://www.hangangmarathon.kr/",
+    "verified": "partial",
+    "note": "공식 사이트에 11월 17일 참가신청 마감 공지가 있어요."
+  },
+  "41744": {
+    "color": "#2F5D3A",
+    "fee": "29,900원",
+    "registrationUrl": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=334",
+    "official": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=334",
+    "verified": "partial",
+    "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정)."
+  },
+  "41745": {
+    "color": "#EDE6DA",
+    "note": "공식: 9월 14일 10시부터 5,000명 선착순 접수였어요. 정확한 마감일은 적혀 있지 않아요.",
+    "official": "https://jinma.co.kr/",
+    "verified": "partial"
+  },
+  "41784": {
+    "color": "#233D4D",
+    "official": "https://bamseom.com/",
+    "verified": "official"
+  },
+  "41787": {
+    "color": "#5C6B3A",
+    "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정). 코리아런에는 지역이 '경기'로 적혀 있지만 장소(경주 남산) 기준으로 경북으로 표기했어요.",
+    "fee": "29,800원",
+    "registrationUrl": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336",
+    "official": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336",
+    "verified": "partial"
+  },
+  "41802": {
+    "color": "#1D3C78",
+    "official": "https://roadracing.co.kr/",
+    "verified": "official"
+  },
+  "41812": {
+    "color": "#FFB703",
+    "fee": "10km 50,000원",
+    "official": "https://gibukidsrun.kr/sub/join/guide.asp",
+    "verified": "partial",
+    "note": "공식: 2026년 7월부터 3,000명 선착순 모집이에요. 마감일은 적혀 있지 않아요."
+  },
+  "41833": {
+    "color": "#C9A227",
+    "registrationEnd": "2026-11-20",
+    "official": "https://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb",
+    "note": "공식 공지 기준 신청·입금 최종 마감은 11월 20일이에요. (코리아런에는 11월 25일로 적혀 있어요.)",
+    "verified": "official"
+  },
+  "41851": {
+    "color": "#4A7C59",
+    "official": "https://ysmarathon.kr/info1",
+    "verified": "partial",
+    "note": "공식: 10월 1일(하프)부터 코스별로 차례로 선착순 접수했어요. 마감일은 적혀 있지 않아 코리아런 기준(10월 20일)으로 두었어요."
+  },
+  "41860": {
+    "color": "#FF6B35",
+    "registrationEnd": "2026-12-05",
+    "fee": "10km · 5km 45,000원 (정가 50,000원)",
+    "official": "https://www.youthrun.co.kr/sub_competition/application.php",
+    "verified": "partial",
+    "note": "공식: 11월 22일까지 신청하면 기념품 택배, 11월 23일 이후 신청하면 대회 당일 수령이에요. 마감일은 따로 적혀 있지 않아 대회 전날로 표시했어요."
+  },
+  "41866": {
+    "color": "#1E8C93",
+    "official": "http://www.omrun.co.kr/",
+    "verified": "partial",
+    "note": "공식: 9월 14일 10시부터 선착순 마감이에요. 정확한 마감일은 적혀 있지 않아요."
+  },
+  "41867": {
+    "color": "#6BAA75",
+    "official": "http://www.irunman.kr/",
+    "verified": "partial",
+    "note": "공식 사이트에 정식 접수 마감(11월 2일)과 추가 접수(11월 19일) 공지가 있어요."
+  },
+  "41875": {
+    "color": "#5DA9E9",
+    "official": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a",
+    "verified": "official"
+  },
+  "41877": {
+    "color": "#4F86C6",
+    "official": "https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617",
+    "verified": "official"
+  },
+  "41878": {
+    "color": "#4F86C6",
+    "official": "https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15",
+    "verified": "official"
+  },
+  "41888": {
+    "color": "#C1440E",
+    "official": "http://love.myrunup.kr",
+    "verified": "official"
+  },
+  "41900": {
+    "color": "#B23A48",
+    "official": "http://www.miryangmarathon.com/join/info.php",
+    "fee": "하프 40,000원 · 10km 30,000원 · 5km 20,000원 (학생 10,000원)",
+    "verified": "official"
+  },
+  "41901": {
+    "color": "#0047A0",
+    "official": "https://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9",
+    "verified": "official"
+  },
+  "41905": {
+    "color": "#4E6B3A",
+    "official": "https://yhitf.co.kr/",
+    "verified": "partial",
+    "note": "공식 사이트에 5·15·28km 접수 마감 안내가 있어요."
+  },
+  "41911": {
+    "color": "#F28C8C",
+    "official": "https://hugrun.kr/info",
+    "note": "공식: 신청은 11월 8일 마감, 추가 티켓은 11월 9일에 판매 후 마감됐어요.",
+    "verified": "official"
+  },
+  "41914": {
+    "color": "#556B2F",
+    "official": "http://koreatrail.net/",
+    "verified": "partial",
+    "title": "제2회 일자산 트레일러닝"
+  },
+  "41918": {
+    "color": "#C8102E",
+    "isFeatured": true,
+    "registrationStart": "2026-11-30",
+    "registrationEnd": "2026-12-01",
+    "official": "https://daegumarathon.daegu.go.kr/",
+    "note": "공식 홈페이지 기준: 10km·건강달리기 2차 접수 11.30(월) 10:00 ~ 12.1(화) 23:59. 풀코스 2차 접수(11.23~11.24)는 끝났어요. 1차 접수는 코리아런 기준 10.12~10.18이었어요.",
+    "verified": "official"
+  },
+  "41919": {
+    "color": "#3E6E9E",
+    "official": "https://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af",
+    "verified": "official"
+  },
+  "41923": {
+    "color": "#7D7461",
+    "official": "http://xn--299a84k68cg1cr8pi6h5qsd0i.kr/run/9000.asp?T=1",
+    "fee": "하프 40,000원 · 10km 40,000원 · 5km 20,000원",
+    "verified": "official"
+  },
+  "41931": {
+    "color": "#0B1D3A",
+    "registrationUrl": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168",
+    "official": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168",
+    "note": "코리아런의 링크가 다른 대회로 잘못 연결돼 있어 전마협 사이트에서 이 대회 페이지를 찾았어요.",
+    "verified": "official"
+  },
+  "41935": {
+    "color": "#3A3A3A",
+    "fee": "하프 · 10km · 5km 모두 65,000원 (서해구민 60,000원)",
+    "souvenir": "후드티, 동계 후드 장갑",
+    "official": "https://42195race.com/new_sub01/page01.php",
+    "verified": "partial",
+    "note": "공식: 선착순 7,000명이고 마감일은 적혀 있지 않아요. 환불은 11월 27일 15시까지예요.",
+    "location": "인천아시아드 경기장 북측 광장"
+  },
+  "41936": {
+    "color": "#6B4E3D",
+    "registrationEnd": "2026-11-30",
+    "official": "https://charun.co.kr/",
+    "note": "공식 홈페이지 공지 기준으로 접수 마감은 11월 30일이에요. (코리아런에는 11월 20일로 적혀 있어요.)",
+    "verified": "official"
+  },
+  "41939": {
+    "color": "#E3EEF7",
+    "note": "공식 신청 페이지에 접수 기간이 글자로 나와 있지 않아 확인하지 못했어요.",
+    "verified": "none"
+  },
+  "41940": {
+    "color": "#9CC9E8",
+    "official": "http://r.dgrunner.co.kr/run/9000.asp?T=1",
+    "fee": "5km 40,000원 (학생 20,000원) · 10km 50,000원",
+    "souvenir": "기념 티셔츠",
+    "verified": "official"
+  },
+  "41941": {
+    "color": "#3B5B3A",
+    "official": "https://samsam3315.imweb.me/75",
+    "verified": "partial",
+    "note": "공식 포스터로 대회 날짜·장소만 확인했어요."
+  },
+  "41942": {
+    "color": "#F6A21E",
+    "official": "http://www.xn--zl2bt5ndwfh3g20k.kr/run/9000.asp?T=1",
+    "fee": "하프 · 10km · 5km 모두 50,000원",
+    "verified": "official"
+  },
+  "41944": {
+    "color": "#0F6E8C",
+    "official": "http://ysmarathon.co.kr/",
+    "verified": "official"
+  },
+  "41946": {
+    "color": "#E76F51",
+    "note": "공식 사이트가 아직 지난 대회(2026년 6월) 안내라 확인하지 못했어요.",
+    "verified": "none",
+    "distances": [
+      "11K"
+    ]
+  },
+  "41949": {
+    "color": "#A4452C",
+    "official": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29",
+    "verified": "official"
+  },
+  "41951": {
+    "color": "#1B2A4A",
+    "official": "http://yssmarathon.com/",
+    "verified": "official"
+  },
+  "41957": {
+    "color": "#CFE3F2",
+    "official": "https://polarbearrun.kr/",
+    "verified": "official"
+  },
+  "41958": {
+    "color": "#E85D75",
+    "official": "https://bskrun.co.kr/",
+    "fee": "10km 50,000원 · 3.5km 건강달리기 40,000원",
+    "verified": "official"
+  },
+  "41959": {
+    "color": "#1F3B2C",
+    "official": "https://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227",
+    "verified": "official"
+  },
+  "41960": {
+    "color": "#FF8C42",
+    "official": "https://hope-young.kr/",
+    "verified": "official"
+  },
+  "41966": {
+    "color": "#D7263D",
+    "official": "https://hwaseongrace.com/",
+    "verified": "official"
+  },
+  "41967": {
+    "color": "#FFD166",
+    "registrationEnd": "2027-03-30",
+    "official": "https://soaam.runningdr.co.kr/",
+    "note": "공식 기준 접수 기간은 1월 18일 ~ 3월 30일, 선착순 3,000명이에요. (코리아런에는 2월 22일 마감으로 적혀 있어요.)",
+    "verified": "official"
+  },
+  "41968": {
+    "color": "#3D5A80",
+    "note": "공식 사이트가 아직 지난 대회(제23회) 안내라 확인하지 못했어요.",
+    "verified": "none"
+  },
+  "41970": {
+    "color": "#2B59C3",
+    "note": "공식: 정규 접수는 마감됐고, 취소·미입금분 추가 접수가 진행 중이에요. 장소는 '예정'이에요.",
+    "official": "https://k-player.or.kr/incheon2027",
+    "verified": "partial",
+    "title": "2027 인천 K-마라톤"
+  },
+  "41971": {
+    "color": "#1D4E89",
+    "note": "공식 사이트의 접수 안내가 아직 지난 대회(2025년 12월 접수) 기준이라 확인하지 못했어요.",
+    "verified": "none"
+  }
+}

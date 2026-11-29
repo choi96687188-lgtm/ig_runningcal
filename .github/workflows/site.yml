@@ -1,0 +1,73 @@
+# 사이트 배포 + 매일 아침 7시(한국시간) 대회 정보 자동 업데이트
+# GitHub 서버에서 돌기 때문에 내 컴퓨터가 꺼져 있어도 실행됩니다.
+name: Update & Deploy
+
+on:
+  push:
+    branches: [main]          # main 에 올리면 바로 배포
+  schedule:
+    - cron: "0 22 * * *"      # UTC 22:00 = 한국시간 다음 날 07:00 (GitHub 사정으로 몇 분~수십 분 늦을 수 있음)
+  workflow_dispatch:           # Actions 탭에서 손으로 실행
+
+permissions:
+  contents: write   # 업데이트한 데이터를 커밋
+  pages: write      # GitHub Pages 배포
+  id-token: write
+  issues: write     # 바뀐 점을 이슈로 알림
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r scripts/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Collect race info
+        run: python scripts/update.py
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data index.html
+          if git diff --cached --quiet; then
+            echo "바뀐 데이터 없음"
+          else
+            git commit -m "data: daily update $(TZ=Asia/Seoul date +%F)"
+            git push
+          fi
+      - name: Open issue with today's changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s report.md ]; then
+            gh issue create --title "대회 정보 변경 알림 $(TZ=Asia/Seoul date +%F)" --body-file report.md
+          fi
+
+  deploy:
+    needs: update
+    if: ${{ always() && (needs.update.result == 'success' || needs.update.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # 방금 커밋한 최신 데이터까지 포함
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

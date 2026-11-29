@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>RUNCAL 러닝 일정</title>
+<meta name="description" content="흩어진 러닝·마라톤 일정을 한곳에서. 접수 기간과 대회 당일을 함께 확인하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --black: #111111;
+    --white: #ffffff;
+    --bg: #ffffff;
+    --surface: #f5f5f5;
+    --band: #e3e3e3;
+    --line: #e5e5e5;
+    --text: #111111;
+    --muted: #707072;
+    --red: #d30005;
+    --green: #007d48;
+    --head: 'Anton', 'Pretendard', sans-serif;
+    --body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: #e9e9e9; }
+  body { font-family: var(--body); color: var(--text); font-size: 15px; line-height: 1.5; }
+  body.lock { overflow: hidden; }
+  button, input { font: inherit; color: inherit; background: none; border: 0; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  [hidden] { display: none !important; }
+  svg { flex: none; }
+
+  .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 96px; }
+  @media (min-width: 481px) { .app { box-shadow: 0 0 0 1px var(--line); } }
+
+  /* ---------- Header ---------- */
+  .top { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+  .logo { font-family: var(--head); font-size: 28px; letter-spacing: .5px; line-height: 1; }
+  .top-r { display: flex; align-items: center; gap: 4px; }
+  .sample { font-size: 11px; color: var(--muted); background: var(--surface); border-radius: 999px; padding: 4px 10px; margin-right: 4px; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; }
+  .icon-btn.fill { background: var(--surface); }
+  .icon-btn.white { background: var(--white); color: var(--black); }
+  .icon-btn svg { width: 20px; height: 20px; }
+
+  /* ---------- Common ---------- */
+  .intro { padding: 8px 16px 20px; }
+  .intro h1 { font-family: var(--head); font-weight: 400; font-size: 48px; line-height: .95; text-transform: uppercase; }
+  .intro p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; padding: 32px 16px 12px; gap: 8px; }
+  .sec-head h2 { font-size: 20px; font-weight: 700; }
+  .link-btn { font-size: 13px; color: var(--muted); text-decoration: underline; min-height: 44px; }
+  .empty { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 14px; background: var(--surface); border-radius: 16px; }
+
+  .pill { min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+  .pill.sm { min-height: 40px; padding: 0 16px; font-size: 13.5px; }
+  .pill.dark { background: var(--black); color: var(--white); }
+  .pill.light { background: var(--white); border: 1px solid var(--line); }
+  .pill.ghost { background: var(--surface); }
+  .pill.off { background: var(--surface); color: var(--muted); pointer-events: none; }
+  .pill svg { width: 18px; height: 18px; }
+
+  .badge { font-size: 11px; font-weight: 600; height: 22px; padding: 0 8px; border-radius: 999px; display: inline-flex; align-items: center; background: var(--surface); white-space: nowrap; }
+  .badge.open { background: var(--green); color: var(--white); }
+  .badge.urgent { background: var(--red); color: var(--white); }
+  .badge.soon { background: var(--white); color: var(--black); border: 1px solid var(--black); }
+  .badge.closed, .badge.done { background: var(--surface); color: var(--muted); }
+  .badge.feat { background: var(--black); color: var(--white); }
+  .badge.inf { background: var(--white); color: var(--black); border: 1px solid var(--black); }
+  .badge.dist { background: var(--white); border: 1px solid var(--line); }
+  .badges { display: flex; gap: 4px; flex-wrap: wrap; }
+
+  .ph-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.7) 100%); }
+  .shade > :not(.ph-bg) { position: relative; z-index: 1; }
+
+  /* ---------- Featured carousel ---------- */
+  .hl { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px; scrollbar-width: none; }
+  .hl::-webkit-scrollbar { display: none; }
+  .hl-card { flex: none; width: 82%; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; position: relative; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; text-align: left; }
+  .hl-card .eyebrow { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .hl-card .eyebrow .badge.feat { background: var(--white); color: var(--black); }
+  .hl-card h3 { font-family: var(--head); font-weight: 400; font-size: 44px; line-height: .92; text-transform: uppercase; word-break: keep-all; }
+  .hl-card h3.kr, .hero-txt h1.kr { font-family: var(--body); font-weight: 900; letter-spacing: -1.5px; line-height: 1.08; }
+  .hl-card h3.kr { font-size: 34px; }
+  .hl-card .ko { font-size: 15px; font-weight: 600; margin-top: 8px; }
+  .hl-card .when { font-size: 13px; opacity: .85; margin-top: 2px; }
+  .hl-card .go { margin-top: 16px; align-self: flex-start; background: var(--white); color: var(--black); }
+
+  /* ---------- Calendar ---------- */
+  .tools { display: flex; gap: 8px; padding: 0 16px 12px; align-items: center; }
+  .seg { display: flex; background: var(--surface); border-radius: 999px; padding: 4px; flex: 1; }
+  .seg button { flex: 1; min-height: 36px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .seg button.on { background: var(--white); color: var(--black); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .filter-btn { position: relative; }
+  .filter-btn .dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 999px; background: var(--black); }
+  .search { margin: 0 16px 12px; display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 999px; padding: 0 16px; min-height: 44px; }
+  .search input { flex: 1; outline: none; font-size: 15px; min-width: 0; }
+  .search svg { width: 18px; height: 18px; color: var(--muted); }
+  .active-f { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 12px; }
+  .active-f button { height: 32px; padding: 0 12px; border-radius: 999px; background: var(--black); color: var(--white); font-size: 12.5px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+
+  .cal { margin: 0 16px; background: var(--surface); border-radius: 20px; padding: 12px 6px 8px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 8px 10px; }
+  .cal-title { font-family: var(--head); font-size: 28px; line-height: 1; letter-spacing: .5px; }
+  .cal-title small { font-family: var(--body); font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; letter-spacing: 0; }
+  .cal-nav { display: flex; gap: 4px; }
+  .cal-nav .icon-btn { background: var(--white); width: 40px; height: 40px; }
+  .dow, .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .dow span { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0 6px; font-weight: 500; }
+  .dow span:first-child { color: var(--red); }
+  .day { min-height: 56px; display: flex; flex-direction: column; align-items: center; padding-top: 4px; position: relative; font-size: 15px; font-weight: 500; }
+  .day.out { color: #c4c4c4; }
+  .day.sun:not(.out) .num { color: var(--red); }
+  .day .num { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 999px; position: relative; z-index: 1; }
+  .day.today .num { box-shadow: inset 0 0 0 1.5px var(--black); }
+  .day.sel .num { background: var(--black); color: var(--white) !important; }
+  .day .band { position: absolute; left: 0; right: 0; bottom: 2px; height: 4px; background: var(--band); }
+  .day .band.s { left: 6px; border-radius: 999px 0 0 999px; }
+  .day .band.e { right: 6px; border-radius: 0 999px 999px 0; }
+  .marks { display: flex; gap: 3px; margin-top: 4px; height: 9px; align-items: center; }
+  .mk { width: 6px; height: 6px; border-radius: 999px; background: var(--black); }
+  .mk.star { width: auto; height: auto; background: none; font-size: 10px; line-height: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 10px 4px; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .bar { width: 16px; height: 5px; border-radius: 999px; background: var(--band); }
+
+  /* ---------- Cards ---------- */
+  .list { display: grid; gap: 8px; padding: 0 16px; }
+  .group-h { font-size: 13px; font-weight: 700; color: var(--muted); padding: 12px 0 0; }
+  .card { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 18px; }
+  .card.feat { border: 1.5px solid var(--black); }
+  .card.hot { border-color: var(--red); }
+  .thumb { width: 84px; height: 100%; min-height: 116px; border-radius: 12px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; text-align: left; }
+  .thumb .tt { font-size: 11.5px; font-weight: 800; line-height: 1.25; letter-spacing: -.2px; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .thumb .dt { display: flex; flex-direction: column; }
+  .thumb .m { font-family: var(--head); font-size: 13px; letter-spacing: .5px; opacity: .8; line-height: 1.1; }
+  .thumb .d { font-family: var(--head); font-size: 32px; line-height: .9; }
+  .flat { box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .card-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .card-main { text-align: left; display: flex; flex-direction: column; gap: 6px; }
+  .card h3 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+  .periods { font-size: 12.5px; color: var(--muted); display: grid; gap: 1px; }
+  .periods b { color: var(--text); font-weight: 600; margin-right: 6px; }
+  .meta { font-size: 12.5px; color: var(--muted); }
+  .card-act { display: flex; gap: 6px; margin-top: 4px; }
+  .card-act .pill { flex: 1; }
+  .save-sq { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
+  .save-sq svg { width: 18px; height: 18px; }
+  .save-sq.on { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  /* ---------- Bottom nav ---------- */
+  .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 16px calc(4px + env(safe-area-inset-bottom)); z-index: 30; }
+  .nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); padding: 8px 0; min-height: 52px; position: relative; }
+  .nav a svg { width: 22px; height: 22px; }
+  .nav a.on { color: var(--black); }
+  .nav .count { position: absolute; top: 4px; left: calc(50% + 6px); background: var(--black); color: var(--white); font-size: 10px; min-width: 16px; height: 16px; border-radius: 999px; display: grid; place-items: center; padding: 0 4px; }
+
+  /* ---------- Bottom sheet ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 70; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .scrim.show { opacity: 1; pointer-events: auto; }
+  .bsheet { position: fixed; left: 50%; bottom: 0; width: 100%; max-width: 480px; max-height: 82vh; background: var(--bg); border-radius: 24px 24px 0 0; z-index: 71; transform: translate(-50%, 100%); transition: transform .28s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; }
+  .bsheet.show { transform: translate(-50%, 0); }
+  .grab { width: 40px; height: 4px; border-radius: 999px; background: var(--line); margin: 10px auto 4px; flex: none; }
+  .bs-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 8px 20px; flex: none; }
+  .bs-head h3 { font-size: 18px; font-weight: 700; }
+  .bs-body { overflow-y: auto; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); }
+  .bs-body .list { padding: 0; }
+  .fgroup { padding: 8px 0 16px; }
+  .fgroup h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .fchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .chip.on { background: var(--black); color: var(--white); border-color: var(--black); }
+  .fbtns { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; padding-top: 8px; }
+
+  /* ---------- Detail ---------- */
+  .detail { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.4); display: none; }
+  .detail.show { display: block; }
+  .sheet { max-width: 480px; margin: 0 auto; height: 100%; overflow-y: auto; background: var(--bg); padding-bottom: 120px; }
+  .carousel { position: relative; height: 68vh; min-height: 440px; max-height: 640px; }
+  .slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .slides::-webkit-scrollbar { display: none; }
+  .slide { flex: none; width: 100%; height: 100%; position: relative; scroll-snap-align: start; }
+  .slide .cap { position: absolute; top: 72px; right: 16px; font-size: 11px; color: rgba(255,255,255,.7); z-index: 1; }
+  .hero-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 16px 36px; pointer-events: none; z-index: 2; }
+  .hero-txt .eyebrow { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .hero-txt .badge.feat { background: var(--white); color: var(--black); }
+  .hero-txt .badge.glass { background: color-mix(in srgb, currentColor 16%, transparent); color: inherit; }
+  .hero-txt .when { font-size: 14px; font-weight: 600; opacity: .85; margin-top: 4px; }
+  .hero-txt h1 { font-family: var(--head); font-weight: 400; font-size: 60px; line-height: .9; text-transform: uppercase; word-break: keep-all; }
+  .hero-txt h1.kr { font-size: 42px; }
+  .hero-txt .ko { font-size: 17px; font-weight: 600; margin-top: 10px; }
+  .notice { background: #fff4f4; border: 1px solid #f3c9c9; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; }
+  .notice b { color: var(--red); }
+  .notice.ok { background: #f0f8f3; border-color: #bfe0cc; }
+  .notice.ok b { color: var(--green); }
+  .notice.chg { background: #fff8e6; border-color: #f0d79a; }
+  .notice.chg b { color: #8a5a00; display: block; margin-bottom: 4px; }
+  .notice ul { padding-left: 18px; }
+  .badge.new { background: var(--black); color: var(--white); }
+  .badge.chg { background: #ffe9b3; color: #6b4600; }
+  .tbd { background: var(--surface); border-radius: 14px; padding: 14px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .tbd a { color: var(--text); text-decoration: underline; font-weight: 600; }
+  .dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; z-index: 3; }
+  .dots i { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.45); transition: .2s; }
+  .dots i.on { background: var(--white); width: 18px; }
+  .counter { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--white); font-size: 12px; font-weight: 600; background: rgba(0,0,0,.35); padding: 4px 10px; border-radius: 999px; }
+  .back { position: absolute; top: 12px; left: 12px; z-index: 4; }
+
+  .block { padding: 24px 16px 0; }
+  .block h4 { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+  .infos { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .info { display: grid; grid-template-columns: 28px 76px 1fr; gap: 4px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .info .ic { font-size: 16px; line-height: 1.4; }
+  .info .k { font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.6; }
+  .info .v { font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .info .v.strong { font-size: 16px; font-weight: 800; }
+  .info .v small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .info .v .badge { margin-left: 6px; vertical-align: 1px; }
+
+  .inf-banner { background: var(--black); color: var(--white); border-radius: 20px; padding: 20px; }
+  .inf-banner .t { font-family: var(--head); font-size: 26px; line-height: 1; text-transform: uppercase; }
+  .inf-banner .s { font-size: 13px; opacity: .7; margin-top: 6px; }
+  .inf-list { display: grid; gap: 8px; margin-top: 16px; }
+  .inf-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: rgba(255,255,255,.08); border-radius: 16px; padding: 10px 12px 10px 10px; }
+  .avatar { width: 64px; height: 64px; border-radius: 999px; background: linear-gradient(135deg, #8a8a8a, #2b2b2b); display: grid; place-items: center; font-family: var(--head); font-size: 26px; overflow: hidden; background-size: cover; }
+  .inf-row .n { font-weight: 700; font-size: 15px; }
+  .inf-row .h { font-size: 12.5px; opacity: .7; }
+  .inf-row .role { font-size: 11px; font-weight: 700; background: var(--white); color: var(--black); border-radius: 999px; padding: 4px 10px; }
+
+  .desc { font-size: 15.5px; line-height: 1.75; }
+  .desc h5 { font-size: 15px; font-weight: 700; margin: 20px 0 6px; }
+  .desc ul { padding-left: 18px; }
+  .desc p + p { margin-top: 8px; }
+  .src { font-size: 12.5px; color: var(--muted); padding: 24px 16px 0; line-height: 1.8; }
+  .src a { text-decoration: underline; color: var(--text); }
+  .gcal { font-size: 13px; color: var(--muted); padding: 12px 16px 0; }
+  .gcal a { text-decoration: underline; color: var(--text); font-weight: 600; }
+
+  .cta-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--bg); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; z-index: 60; }
+  .cta-bar .pill { width: 100%; }
+  .cta-ic { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 600; gap: 1px; }
+  .cta-ic svg { width: 19px; height: 19px; }
+  .cta-ic.on { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  /* ---------- About ---------- */
+  .about-card { margin: 0 16px; background: var(--surface); border-radius: 20px; padding: 20px; display: grid; gap: 12px; }
+  .about-card p { font-size: 14.5px; line-height: 1.7; }
+  .src-list { display: grid; gap: 0; margin: 0 16px; border-top: 1px solid var(--line); }
+  .src-list a { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); min-height: 52px; }
+  .src-list .n { font-weight: 700; font-size: 15px; }
+  .src-list .d { font-size: 12.5px; color: var(--muted); }
+
+  .toast { position: fixed; left: 50%; bottom: 110px; transform: translate(-50%, 20px); background: var(--black); color: var(--white); padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; opacity: 0; transition: .25s; z-index: 100; pointer-events: none; white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .foot { padding: 40px 16px 16px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="logo" href="#/">RUNCAL</a>
+    <div class="top-r">
+      <span class="sample" id="updated">11.29 기준</span>
+      <a class="icon-btn" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="인스타그램">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- 메인 -->
+  <main id="v-home">
+    <section class="intro">
+      <h1>Find your<br>next race</h1>
+      <p>흩어진 러닝·마라톤 일정을 한곳에서. 접수 기간과 대회 당일을 함께 확인하세요.</p>
+    </section>
+
+    <div class="sec-head" style="padding-top:8px"><h2 id="hlTitle">★ 이번 달 주목할 행사</h2></div>
+    <div class="hl" id="hl"></div>
+
+    <div class="sec-head"><h2>일정</h2></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="대회명, 주최사 검색" autocomplete="off">
+    </label>
+    <div class="tools">
+      <div class="seg" id="seg">
+        <button data-view="month" class="on">월간</button>
+        <button data-view="week">주간</button>
+        <button data-view="list">리스트</button>
+      </div>
+      <button class="icon-btn fill filter-btn" data-act="filters" aria-label="필터">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        <i class="dot" id="fdot" hidden></i>
+      </button>
+    </div>
+    <div class="active-f" id="activeF"></div>
+
+    <section class="cal" id="cal">
+      <div class="cal-head">
+        <div class="cal-title" id="calTitle"></div>
+        <div class="cal-nav">
+          <button class="icon-btn" id="prev" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="icon-btn" id="next" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i class="mk"></i>대회 당일</span>
+        <span><i class="bar"></i>접수 기간 (★·저장)</span>
+        <span>★ 대형 행사</span>
+      </div>
+    </section>
+
+    <div class="sec-head"><h2 id="listTitle"></h2></div>
+    <div class="list" id="list"></div>
+
+    <footer class="foot">
+      일정은 주최 측 사정으로 바뀔 수 있어요. 신청 전에 공식 페이지에서 꼭 확인하세요.<br>
+      일정 정보 출처: <a href="https://korearun.kr/marathon-calendar" target="_blank" rel="noopener" style="text-decoration:underline">코리아런 마라톤 캘린더</a>, 각 대회 공식 홈페이지<br>
+      <span id="footUpdated">2026.11.29 수집</span> · 매일 아침 7시에 자동으로 새로 모아요.
+    </footer>
+  </main>
+
+  <!-- 저장 목록 -->
+  <main id="v-saved" hidden>
+    <section class="intro">
+      <h1>Saved</h1>
+      <p>저장한 행사는 이 기기의 브라우저에만 보관돼요. 브라우저 데이터를 지우면 사라지니, 꼭 챙길 대회는 캘린더에도 추가해 두세요.</p>
+    </section>
+    <div class="list" id="savedList"></div>
+  </main>
+
+  <!-- 소개 -->
+  <main id="v-about" hidden>
+    <section class="intro">
+      <h1>About<br>RUNCAL</h1>
+      <p>인스타그램에 흩어진 러닝·마라톤 일정을 모으고, 포스팅에 다 못 담긴 정보까지 정리하는 일정 정보집합소예요.</p>
+    </section>
+    <div class="about-card">
+      <p><b>제보하기</b><br>빠진 대회나 잘못된 정보가 있으면 알려주세요. 확인 후 반영할게요.</p>
+      <a class="pill dark" href="https://github.com/choi96687188-lgtm/ig_runningcal/issues" target="_blank" rel="noopener">GitHub로 제보하기</a>
+      <a class="pill light" href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램 DM으로 제보</a>
+    </div>
+    <div class="sec-head"><h2>정보 출처</h2></div>
+    <div class="src-list" id="srcList"></div>
+    <footer class="foot">
+      각 대회 정보의 저작권은 주최 측과 원 출처에 있어요. 상세 페이지마다 출처와 원문 링크를 표기합니다.
+    </footer>
+  </main>
+
+  <nav class="nav">
+    <a href="#/" data-nav="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>달력</a>
+    <a href="#/saved" data-nav="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>저장<span class="count" id="savedCount" hidden></span></a>
+    <a href="#/about" data-nav="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>소개</a>
+  </nav>
+</div>
+
+<!-- 상세 -->
+<div class="detail" id="detail"><div class="sheet" id="sheet"></div></div>
+
+<!-- 바텀시트 -->
+<div class="scrim" id="scrim" data-act="closeSheet"></div>
+<div class="bsheet" id="bsheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="bs-head"><h3 id="bsTitle"></h3><button class="icon-btn" data-act="closeSheet" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bs-body" id="bsBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   대회 데이터 (출처: 코리아런 마라톤 캘린더 + 각 대회 공식 홈페이지)
+   매일 아침 GitHub Actions(scripts/update.py)가 새로 모아 data/events.json 과 아래 내장 데이터를 갱신합니다.
+   데이터 모델은 기획서 4-2 Event 타입을 따릅니다.
+   배포 후에는 data/events.json 을 읽고, 실패하면 아래 내장 데이터를 씁니다.
+============================================================ */
+const SRC = {
+  runningon: { name: "러닝온", url: "https://runningon.co.kr/" },
+  korearun: { name: "코리아런", url: "https://korearun.kr/marathon-calendar" },
+  runin: { name: "런닝인사이드", url: "https://runin.kr/" },
+  moa: { name: "마라톤모아", url: "https://marathon.me.kr/" },
+  runpl: { name: "런플리 (RUN PLAYLIST)", url: "https://www.instagram.com/run_playlist/" },
+  cltoo: { name: "클투 (cltoo)", url: "https://www.instagram.com/cltoo.run/" },
+};
+const EMBEDDED_EVENTS = [{"id": "korearun-41867","title": "제4회 가든파이브 라이프 레이스","eventDate": "2026-12-05","registrationStart": "2026-09-10","registrationEnd": "2026-11-16","registrationUrl": "http://www.irunman.kr","location": "서울 가든파이브라이프 중앙광장","region": "서울","distances": ["Half","10K","5K"],"organizer": "스포테인","description": "","images": [],"color": "#6BAA75","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://www.irunman.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41867/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식 사이트에 정식 접수 마감(11월 2일)과 추가 접수(11월 19일) 공지가 있어요."},{"id": "korearun-41911","title": "2026 허그런(HUG RUN)","eventDate": "2026-12-05T08:00","registrationStart": "2026-10-06","registrationEnd": "2026-11-08","registrationUrl": "http://hugrun.kr","location": "상암 월드컵공원 평화광장","region": "서울","distances": ["10K","5K"],"organizer": "동방사회복지회","description": "","images": [],"color": "#F28C8C","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://hugrun.kr/info"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41911/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식: 신청은 11월 8일 마감, 추가 티켓은 11월 9일에 판매 후 마감됐어요."},{"id": "korearun-41941","title": "2026 모악트레일런","eventDate": "2026-12-05T08:00","registrationStart": "2026-10-26","registrationEnd": "2026-11-20","registrationUrl": "http://samsam3315.imweb.me/75","location": "대한민국술테마박물관","region": "전북","distances": ["23K","10K"],"organizer": "완주군/완주군체육회","description": "","images": [],"color": "#3B5B3A","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://samsam3315.imweb.me/75"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41941/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식 포스터로 대회 날짜·장소만 확인했어요."},{"id": "korearun-41720","title": "제23회 한강시민마라톤","eventDate": "2026-12-05T09:00","registrationStart": "2026-08-01","registrationEnd": "2026-11-16","registrationUrl": "http://www.hangangmarathon.kr/","location": "여의도 물빛무대 앞 광장","region": "서울","distances": ["Half","10K","5K"],"organizer": "(사)대한생활체육회","description": "","images": [],"color": "#2E5E8C","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://www.hangangmarathon.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41720/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식 사이트에 11월 17일 참가신청 마감 공지가 있어요."},{"id": "korearun-41833","title": "전국마라톤협회 2026 골드런 레이스","eventDate": "2026-12-05T09:00","registrationStart": "2026-08-31","registrationEnd": "2026-11-20","registrationUrl": "http://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb","location": "금산세계인삼엑스포광장","region": "충남","distances": ["Half","10K","5K"],"organizer": "전국마라톤협회","description": "","images": [],"color": "#C9A227","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41833/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 공지 기준 신청·입금 최종 마감은 11월 20일이에요. (코리아런에는 11월 25일로 적혀 있어요.)"},{"id": "korearun-41710","title": "2026 부산브릿지 마라톤","eventDate": "2026-12-06T08:00","registrationStart": "2026-08-24","registrationEnd": "2026-08-24","registrationUrl": "http://www.busanmarathon.com","location": "부산 벡스코 제1전시장","region": "부산","distances": ["Full","10K"],"organizer": "KNN,부산시","description": "","images": [],"color": "#0B3D91","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://www.busanmarathon.com/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41710/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식: 8월 24일 10시부터 선착순 마감이었어요. 마감일은 따로 적혀 있지 않아요. (코리아런에는 8월 1일~16일로 적혀 있어요.)"},{"id": "korearun-41860","title": "제6회 2026 청춘런","eventDate": "2026-12-06T08:00","registrationStart": "2026-09-09","registrationEnd": "2026-12-05","registrationUrl": "http://www.youthrun.co.kr","location": "상암동 평화의공원 평화광장","region": "서울","distances": ["10K","5K"],"organizer": "런앤런","description": "","images": [],"color": "#FF6B35","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://www.youthrun.co.kr/sub_competition/application.php"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41860/"}],"updatedAt": "2026-11-29","verified": "partial","fee": "10km · 5km 45,000원 (정가 50,000원)","note": "공식: 11월 22일까지 신청하면 기념품 택배, 11월 23일 이후 신청하면 대회 당일 수령이에요. 마감일은 따로 적혀 있지 않아 대회 전날로 표시했어요."},{"id": "korearun-41923","title": "2026 화순고인돌마라톤","eventDate": "2026-12-06T08:30","registrationStart": "2026-10-20","registrationEnd": "2026-11-10","registrationUrl": "http://xn--299a84k68cg1cr8pi6h5qsd0i.kr/index.asp","location": "화순공설운동장","region": "전남","distances": ["Half","10K","5K"],"organizer": "화순군체육회, 화순군육상연맹","description": "","images": [],"color": "#7D7461","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://xn--299a84k68cg1cr8pi6h5qsd0i.kr/run/9000.asp?T=1"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41923/"}],"updatedAt": "2026-11-29","verified": "official","fee": "하프 40,000원 · 10km 40,000원 · 5km 20,000원"},{"id": "korearun-41744","title": "2026 대전보문산트레일","eventDate": "2026-12-06T09:00","registrationStart": "2026-08-28","registrationEnd": "2026-12-05","registrationUrl": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=334","location": "오월드 주차장","region": "대전","distances": ["15K","10K"],"organizer": "명품/파브코리아","description": "","images": [],"color": "#2F5D3A","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=334"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41744/"}],"updatedAt": "2026-11-29","verified": "partial","fee": "29,900원","note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정)."},{"id": "korearun-41802","title": "2026 황영조 로드레이스","eventDate": "2026-12-06T09:00","registrationStart": "2026-08-14","registrationEnd": "2026-11-20","registrationUrl": "http://roadracing.co.kr/","location": "정서진 아라타워","region": "인천","distances": ["Half","10K"],"organizer": "인천광역시육상연맹","description": "","images": [],"color": "#1D3C78","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://roadracing.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41802/"}],"updatedAt": "2026-11-29","verified": "official"},{"id": "korearun-41851","title": "제20회 양산전국마라톤","eventDate": "2026-12-06T09:00","registrationStart": "2026-10-01","registrationEnd": "2026-10-20","registrationUrl": "http://ysmarathon.kr","location": "양산종합운동장","region": "경남","distances": ["Half","10K","5K"],"organizer": "양산시체육회, 양산육상연맹","description": "","images": [],"color": "#4A7C59","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://ysmarathon.kr/info1"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41851/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식: 10월 1일(하프)부터 코스별로 차례로 선착순 접수했어요. 마감일은 적혀 있지 않아 코리아런 기준(10월 20일)으로 두었어요."},{"id": "korearun-41888","title": "제1회 정읍 고향사랑기부마라톤","eventDate": "2026-12-06T10:00","registrationStart": "2026-09-22","registrationEnd": "2026-11-22","registrationUrl": "http://love.myrunup.kr","location": "정읍시 내장산 단풍생태공원","region": "전북","distances": ["10K","5K"],"organizer": "정읍시육상연맹","description": "","images": [],"color": "#C1440E","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://love.myrunup.kr"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41888/"}],"updatedAt": "2026-11-29","verified": "official"},{"id": "korearun-41966","title": "화성레이스","eventDate": "2026-12-12","registrationStart": "2026-11-04","registrationEnd": "2026-11-14","registrationUrl": "http://hwaseongrace.com","location": "봉담2생태체육공원","region": "경기","distances": ["10K","5K"],"organizer": "화성시러닝크루연맹","description": "","images": [],"color": "#D7263D","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://hwaseongrace.com/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41966/"}],"updatedAt": "2026-11-29","verified": "official"},{"id": "korearun-41812","title": "2026 소년소녀 가장 돕기 기부런","eventDate": "2026-12-12T07:30","registrationStart": "2026-08-18","registrationEnd": "2026-11-06","registrationUrl": "http://gibukidsrun.kr","location": "상암동 평화광장","region": "서울","distances": ["10K","5K"],"organizer": "소풍","description": "","images": [],"color": "#FFB703","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://gibukidsrun.kr/sub/join/guide.asp"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41812/"}],"updatedAt": "2026-11-29","verified": "partial","fee": "10km 50,000원","note": "공식: 2026년 7월부터 3,000명 선착순 모집이에요. 마감일은 적혀 있지 않아요."},{"id": "korearun-41936","title": "2026 성남 헤리티지 런","eventDate": "2026-12-12T08:30","registrationStart": "2026-10-21","registrationEnd": "2026-11-30","registrationUrl": "http://charun.co.kr","location": "탄천종합운동장","region": "경기","distances": ["10K","5K"],"organizer": "채널A","description": "","images": [],"color": "#6B4E3D","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://charun.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41936/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 홈페이지 공지 기준으로 접수 마감은 11월 30일이에요. (코리아런에는 11월 20일로 적혀 있어요.)"},{"id": "korearun-41866","title": "2026 ONE MORE RUN","eventDate": "2026-12-12T09:00","registrationStart": "2026-09-14","registrationEnd": "2026-11-10","registrationUrl": "http://www.omrun.co.kr","location": "영종구 씨사이드파크 일원","region": "인천","distances": ["Half","10K","5K"],"organizer": "새마펄스","description": "","images": [],"color": "#1E8C93","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://www.omrun.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41866/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식: 9월 14일 10시부터 선착순 마감이에요. 정확한 마감일은 적혀 있지 않아요."},{"id": "korearun-41905","title": "2026 연합뉴스 하남 국제 트레일런 페스티벌","eventDate": "2026-12-12T10:00","registrationStart": "2026-10-08","registrationEnd": "2026-11-26","registrationUrl": "http://yhitf.co.kr","location": "미사경정공원 및 하남시 일대","region": "경기","distances": ["28K","15K","10K","5K"],"organizer": "연합뉴스,하남시,한국체육대학교","description": "","images": [],"color": "#4E6B3A","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://yhitf.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41905/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식 사이트에 5·15·28km 접수 마감 안내가 있어요."},{"id": "korearun-41939","title": "2026 평창 스노우런","eventDate": "2026-12-12T13:00","registrationStart": "2026-10-24","registrationEnd": "2026-11-20","registrationUrl": "http://order.doortoout.com/12/8/78","location": "알펜시아 스키점프센터","region": "강원","distances": ["15K","7.5K"],"organizer": "평창관광문화재단","description": "","images": [],"color": "#E3EEF7","isFeatured": false,"sources": [{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41939/"}],"updatedAt": "2026-11-29","verified": "none","note": "공식 신청 페이지에 접수 기간이 글자로 나와 있지 않아 확인하지 못했어요."},{"id": "korearun-41784","title": "제5회 밤섬 마라톤","eventDate": "2026-12-13T08:00","registrationStart": "2026-08-07","registrationEnd": "2026-12-06","registrationUrl": "http://bamseom.com/","location": "상암월드컵공원 평화광장","region": "서울","distances": ["Half","10K","5K"],"organizer": "(사)대한생활체육연맹","description": "","images": [],"color": "#233D4D","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://bamseom.com/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41784/"}],"updatedAt": "2026-11-29","verified": "official"},{"id": "korearun-41951","title": "2026 이순신런페스타","eventDate": "2026-12-13T08:30","registrationStart": "2026-11-03","registrationEnd": "2026-12-02","registrationUrl": "http://yssmarathon.com","location": "아산신정호국민관광지야외음악당","region": "충남","distances": ["6.4K"],"organizer": "(사)이순신백의종군길마라톤","description": "","images": [],"color": "#1B2A4A","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://yssmarathon.com/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41951/"}],"updatedAt": "2026-11-29","verified": "official"},{"id": "korearun-41935","title": "2026 시즌마감마라톤대회","eventDate": "2026-12-13T09:00","registrationStart": "2026-10-20","registrationEnd": "2026-11-23","registrationUrl": "http://42195race.com/","location": "인천아시아드 경기장 북측 광장","region": "인천","distances": ["Half","10K","5K"],"organizer": "기호일보, 로드스포츠","description": "","images": [],"color": "#3A3A3A","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://42195race.com/new_sub01/page01.php"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41935/"}],"updatedAt": "2026-11-29","verified": "partial","fee": "하프 · 10km · 5km 모두 65,000원 (서해구민 60,000원)","souvenir": "후드티, 동계 후드 장갑","note": "공식: 선착순 7,000명이고 마감일은 적혀 있지 않아요. 환불은 11월 27일 15시까지예요."},{"id": "korearun-41642","title": "부산금정산성트레일","eventDate": "2026-12-13T09:00","registrationStart": "2026-08-15","registrationEnd": "2026-12-12","registrationUrl": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=335","location": "금정산성공원","region": "부산","distances": ["18K","10K"],"organizer": "파브코리아/명품","description": "","images": [],"color": "#3F5E3A","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=335"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41642/"}],"updatedAt": "2026-11-29","verified": "partial","fee": "30,100원","note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정)."},{"id": "korearun-41914","title": "제2회 일자산 트레일러닝","eventDate": "2026-12-13T09:30","registrationStart": "2026-10-09","registrationEnd": "2026-12-09","registrationUrl": "http://koreatrail.net","location": "일자산보훈병원앞","region": "서울","distances": ["8K","4K"],"organizer": "(사)한국산악마라톤연맹","description": "","images": [],"color": "#556B2F","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://koreatrail.net/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41914/"}],"updatedAt": "2026-11-29","verified": "partial"},{"id": "korearun-41745","title": "제36회 진주마라톤","eventDate": "2026-12-13T09:30","registrationStart": "2026-09-14","registrationEnd": "2026-09-14","registrationUrl": "http://www.jinma.co.kr","location": "진주노을공원","region": "경남","distances": ["Full","Half","10K","5K"],"organizer": "진주시육상연맹","description": "","images": [],"color": "#EDE6DA","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://jinma.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41745/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식: 9월 14일 10시부터 5,000명 선착순 접수였어요. 정확한 마감일은 적혀 있지 않아요."},{"id": "korearun-41787","title": "경주 통포트레일","eventDate": "2026-12-27T09:00","registrationStart": "2026-08-29","registrationEnd": "2026-12-26","registrationUrl": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336","location": "경주남산 통일전주차장","region": "경북","distances": ["18K","10K"],"organizer": "명품트레일런","description": "","images": [],"color": "#5C6B3A","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41787/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정). 코리아런에는 지역이 '경기'로 적혀 있지만 장소(경주 남산) 기준으로 경북으로 표기했어요.","fee": "29,800원"},{"id": "korearun-41942","title": "2027 제11회 새해일출런","eventDate": "2027-01-01T09:00","registrationStart": "2026-10-28","registrationEnd": "2026-12-08","registrationUrl": "http://www.xn--zl2bt5ndwfh3g20k.kr/","location": "신정교하부육상트랙구장","region": "서울","distances": ["Half","10K","5K"],"organizer": "(사)대한생활체육마라톤협회","description": "","images": [],"color": "#F6A21E","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://www.xn--zl2bt5ndwfh3g20k.kr/run/9000.asp?T=1"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41942/"}],"updatedAt": "2026-11-29","verified": "official","fee": "하프 · 10km · 5km 모두 50,000원"},{"id": "korearun-41940","title": "제19회 전국새해알몸마라톤","eventDate": "2027-01-03T10:00","registrationStart": "2026-10-28","registrationEnd": "2026-12-10","registrationUrl": "http://r.dgrunner.co.kr","location": "대구 수성구 미술관로 88","region": "대구","distances": ["10K","5K"],"organizer": "대구광역시육상연맹","description": "","images": [],"color": "#9CC9E8","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://r.dgrunner.co.kr/run/9000.asp?T=1"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41940/"}],"updatedAt": "2026-11-29","verified": "official","fee": "5km 40,000원 (학생 20,000원) · 10km 50,000원","souvenir": "기념 티셔츠"},{"id": "korearun-41919","title": "2027 전마협 새해 동계 마라톤","eventDate": "2027-01-10T09:00","registrationStart": "2026-10-12","registrationEnd": "2026-12-31","registrationUrl": "http://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af","location": "금산 인삼 엑스포광장 주차장","region": "충남","distances": ["Half","10K","5K"],"organizer": "전국마라톤협회","description": "","images": [],"color": "#3E6E9E","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41919/"}],"updatedAt": "2026-11-29","verified": "official","fee": "5km 35,000원 · 10km 50,000원 · 하프 50,000원","note": "공식 기준 접수 마감은 12월 31일이에요. (코리아런에는 12월 30일로 적혀 있어요.)"},{"id": "korearun-41944","title": "제21회 여수해양마라톤","eventDate": "2027-01-10T09:30","registrationStart": "2026-11-09","registrationEnd": "2026-12-18","registrationUrl": "http://ysmarathon.co.kr/info/summary","location": "여수 진남경기장","region": "전남","distances": ["Full","Half","10K","5K"],"organizer": "여수신문","description": "","images": [],"color": "#0F6E8C","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://ysmarathon.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41944/"}],"updatedAt": "2026-11-29","verified": "official"},{"id": "korearun-41957","title": "2027 북극곰 마라톤","eventDate": "2027-01-23T09:00","registrationStart": "2026-11-04","registrationEnd": "2027-01-17","registrationUrl": "http://polarbearrun.kr","location": "신정교 하부 영롱이 억새구장","region": "서울","distances": ["Half","10K","5K"],"organizer": "(사)대한이에스지협회","description": "","images": [],"color": "#CFE3F2","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://polarbearrun.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41957/"}],"updatedAt": "2026-11-29","verified": "official"},{"id": "korearun-41931","title": "2027 전마협 고흥 누리호 마라톤대회","eventDate": "2027-02-13T09:00","registrationStart": "2026-10-16","registrationEnd": "2027-01-01","registrationUrl": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168","location": "고흥만 수변노을공원","region": "전남","distances": ["Half","10K","5K"],"organizer": "전국마라톤협회","description": "","images": [],"color": "#0B1D3A","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41931/"}],"updatedAt": "2026-11-29","verified": "official","note": "코리아런의 링크가 다른 대회로 잘못 연결돼 있어 전마협 사이트에서 이 대회를 찾았어요. 공식 기준 접수 마감은 2027년 1월 1일이고, 하프 종목도 있어요.","fee": "5km 35,000원 · 10km 50,000원 · 하프 50,000원"},{"id": "korearun-41877","title": "2027 전마협 청주 무심천 투데이 마라톤 (토)","eventDate": "2027-02-20","registrationStart": "2026-09-16","registrationEnd": "2026-12-31","registrationUrl": "http://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617","location": "청주 무심천 롤러스케이트장","region": "충북","distances": ["Half","10K","5K"],"organizer": "전국마라톤협회","description": "","images": [],"color": "#4F86C6","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41877/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 기준 접수 마감은 12월 31일이에요. (코리아런에는 12월 20일로 적혀 있어요.)"},{"id": "korearun-41960","title": "2027 희망 청춘 런","eventDate": "2027-02-20T09:00","registrationStart": "2026-11-04","registrationEnd": "2027-02-11","registrationUrl": "http://hope-young.kr","location": "신정교 하부 영롱이 억새구장","region": "서울","distances": ["Half","10K","5K"],"organizer": "(사)중소자영업총연합회","description": "","images": [],"color": "#FF8C42","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://hope-young.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41960/"}],"updatedAt": "2026-11-29","verified": "official"},{"id": "korearun-41900","title": "제23회 밀양아리랑마라톤","eventDate": "2027-02-20T10:00","registrationStart": "2026-11-02","registrationEnd": "2027-01-10","registrationUrl": "http://www.miryangmarathon.com","location": "밀양종합운동장","region": "경남","distances": ["Half","10K","5K"],"organizer": "밀양시","description": "","images": [],"color": "#B23A48","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "http://www.miryangmarathon.com/join/info.php"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41900/"}],"updatedAt": "2026-11-29","verified": "official","fee": "하프 40,000원 · 10km 30,000원 · 5km 20,000원 (학생 10,000원)"},{"id": "korearun-41878","title": "2027 전마협 청주 무심천 투데이 마라톤 (일)","eventDate": "2027-02-21","registrationStart": "2026-09-17","registrationEnd": "2026-12-31","registrationUrl": "http://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15","location": "청주 무심천 롤러스케이트장","region": "충북","distances": ["Full","Half","10K","5K"],"organizer": "전국마라톤협회","description": "","images": [],"color": "#4F86C6","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41878/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 기준 접수 마감은 12월 31일이고, 선착순 4,000명이 차면 바로 마감돼요."},{"id": "korearun-41631","title": "희망드림 제24회 동계마라톤대회","eventDate": "2027-02-27T08:00","registrationStart": "2026-11-23","registrationEnd": "2027-01-10","registrationUrl": "http://dkrun.co.kr","location": "여의도 한강 물빛광장","region": "서울","distances": ["Half","32K","10K","5K"],"organizer": "(사)한국마라톤연맹","description": "","images": [],"color": "#5B7DB1","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://dkrun.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41631/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식: 11월 23일 10시부터 3,000명 선착순 접수예요. 마감일은 공식 사이트에서 찾지 못해 코리아런 기준(1월 10일)으로 두었어요."},{"id": "korearun-41918","title": "2027 대구마라톤","eventDate": "2027-02-28T08:00","registrationStart": "2026-11-30","registrationEnd": "2026-12-01","registrationUrl": "http://daegumarathon.daegu.go.kr","location": "국채보상운동기념공원","region": "대구","distances": ["Full","10K","5K"],"organizer": "대구시","description": "","images": [],"color": "#C8102E","isFeatured": true,"sources": [{"name": "공식 홈페이지","url": "https://daegumarathon.daegu.go.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41918/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 홈페이지 기준: 10km·건강달리기 2차 접수 11.30(월) 10:00 ~ 12.1(화) 23:59. 풀코스 2차 접수(11.23~11.24)는 끝났어요. 1차 접수는 코리아런 기준 10.12~10.18이었어요."},{"id": "korearun-41901","title": "2027 머니투데이방송 삼일절 마라톤","eventDate": "2027-03-01T09:00","registrationStart": "2026-10-06","registrationEnd": "2026-12-30","registrationUrl": "http://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9","location": "뚝섬한강공원 수변무대","region": "서울","distances": ["Half","10K","5K"],"organizer": "(주)머니투데이","description": "","images": [],"color": "#0047A0","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41901/"}],"updatedAt": "2026-11-29","verified": "official","fee": "5km 35,000원 · 10km 60,000원 · 하프 60,000원 · 풀 65,000원","souvenir": "3·1절 기념 티셔츠","note": "공식 기준 12월 30일까지 접수 중이에요. (코리아런에는 10월 12일 마감으로 적혀 있어요.)"},{"id": "korearun-41958","title": "2027 부천국제로드레이스","eventDate": "2027-03-07T08:00","registrationStart": "2026-11-10","registrationEnd": "2027-01-06","registrationUrl": "http://bskrun.co.kr/","location": "부천시청 차없는거리","region": "경기","distances": ["10K","3.5K"],"organizer": "부천시육상연맹","description": "","images": [],"color": "#E85D75","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://bskrun.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41958/"}],"updatedAt": "2026-11-29","verified": "official","fee": "10km 50,000원 · 3.5km 건강달리기 40,000원"},{"id": "korearun-41959","title": "2027 무주 반딧불 마라톤","eventDate": "2027-03-07T08:30","registrationStart": "2026-11-04","registrationEnd": "2027-01-31","registrationUrl": "http://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227","location": "무주 등나무운동장","region": "전북","distances": ["Half","10K","5K"],"organizer": "전국마라톤협회","description": "","images": [],"color": "#1F3B2C","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41959/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 기준 접수 마감은 2027년 1월 31일이에요. (코리아런에는 '2월 31일'로 잘못 적혀 있어요.)","fee": "5km 35,000원 (무주군민 25,000원) · 10km 50,000원 · 하프 50,000원","souvenir": "기능성 러닝 셔츠(긴팔)"},{"id": "korearun-41949","title": "2027 금산 인삼 웰빙 마라톤대회","eventDate": "2027-03-13T09:00","registrationStart": "2026-10-29","registrationEnd": "2027-01-31","registrationUrl": "http://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29","location": "금산인삼엑스포주차장","region": "충남","distances": ["Half","10K","5K"],"organizer": "전국마라톤협회","description": "","images": [],"color": "#A4452C","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41949/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 기준 접수 마감은 2027년 1월 31일이에요. (코리아런에는 2027년 12월 31일로 잘못 적혀 있어요.)","fee": "5km 40,000원 · 10km 50,000원 · 하프 50,000원"},{"id": "korearun-41626","title": "2027 서울마라톤","eventDate": "2027-03-21T07:30","registrationStart": "2026-05-18","registrationEnd": "2026-06-03","registrationUrl": "https://seoul-marathon.com","location": "광화문광장 (풀코스) · 잠실종합운동장 (10km)","region": "서울","distances": ["Full","10K"],"organizer": "동아일보, 서울시","description": "","images": [],"color": "#0A2A66","isFeatured": true,"sources": [{"name": "공식 홈페이지","url": "https://seoul-marathon.com/90"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41626/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 기준 우선 접수는 5.18~5.22, 본 접수는 6.1~6.3이었어요. 집결 장소는 '예정'이에요. (코리아런에는 6.8~6.18로 적혀 있어요.)"},{"id": "korearun-41875","title": "제3회 영광광풍마라톤","eventDate": "2027-03-28T08:30","registrationStart": "2026-09-17","registrationEnd": "2026-12-31","registrationUrl": "http://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a","location": "영광 스포디움","region": "전남","distances": ["Half","10K","5K"],"organizer": "전국마라톤협회","description": "","images": [],"color": "#5DA9E9","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41875/"}],"updatedAt": "2026-11-29","verified": "official","fee": "5km 35,000원 · 10km 50,000원 · 하프 50,000원","souvenir": "월드런 티셔츠","note": "공식 기준 12월 31일까지 접수 중이에요. (코리아런에는 10월 30일 마감으로 적혀 있어요.)"},{"id": "korearun-41970","title": "2027 인천 K-마라톤","eventDate": "2027-04-11T08:00","registrationStart": "2026-11-10","registrationEnd": "2026-11-30","registrationUrl": "http://k-player.or.kr/incheon2027","location": "인천아시아드주경기장(예정)","region": "인천","distances": ["Full","10K","5K"],"organizer": "인천K-마라톤조직위","description": "","images": [],"color": "#2B59C3","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://k-player.or.kr/incheon2027"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41970/"}],"updatedAt": "2026-11-29","verified": "partial","note": "공식: 정규 접수는 마감됐고, 취소·미입금분 추가 접수가 진행 중이에요. 장소는 '예정'이에요."},{"id": "korearun-41627","title": "제9회 오션뷰 기장바다마라톤","eventDate": "2027-04-18T07:30","registrationStart": "2026-11-01","registrationEnd": "2026-11-04","registrationUrl": "http://www.badarun.co.kr","location": "오시리아 동부산관광9로","region": "부산","distances": ["Half","10K","3K"],"organizer": "기장바다마라톤조직위","description": "","images": [],"color": "#0096C7","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://badarun.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41627/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식: 11월 1일 10시부터 선착순 9,500명 접수, 11월 4일 마감 안내가 올라와 있어요. (코리아런에는 2027년 2월 접수로 적혀 있어요.)"},{"id": "korearun-41946","title": "2027 강릉 옥계헌화로 11K RUN","eventDate": "2027-04-24T08:30","registrationStart": "2027-01-11","registrationEnd": "2027-02-15","registrationUrl": "http://www.강릉헌화로11k.com","location": "강릉시 옥계면","region": "강원","distances": ["11K"],"organizer": "(주)강원도민일보","description": "","images": [],"color": "#E76F51","isFeatured": false,"sources": [{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41946/"}],"updatedAt": "2026-11-29","verified": "none","note": "공식 사이트가 아직 지난 대회(2026년 6월) 안내라 확인하지 못했어요."},{"id": "korearun-41971","title": "2027 통일기원 포항마라톤","eventDate": "2027-04-25T08:00","registrationStart": "2026-12-01","registrationEnd": "2027-01-31","registrationUrl": "http://www.phrun.co.kr/","location": "포항종합운동장","region": "경북","distances": ["Half","10K","5K"],"organizer": "민주평통포항시협의회","description": "","images": [],"color": "#1D4E89","isFeatured": false,"sources": [{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41971/"}],"updatedAt": "2026-11-29","verified": "none","note": "공식 사이트의 접수 안내가 아직 지난 대회(2025년 12월 접수) 기준이라 확인하지 못했어요."},{"id": "korearun-41967","title": "소아암환우돕기 제24회 서울시민마라톤","eventDate": "2027-05-16T08:00","registrationStart": "2027-01-18","registrationEnd": "2027-03-30","registrationUrl": "http://soaam.runningdr.co.kr/","location": "여의도 한강 물빛광장","region": "서울","distances": ["Half","10K","5K","3K"],"organizer": "(사)소아암환우돕기 마라톤조직위","description": "","images": [],"color": "#FFD166","isFeatured": false,"sources": [{"name": "공식 홈페이지","url": "https://soaam.runningdr.co.kr/"},{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41967/"}],"updatedAt": "2026-11-29","verified": "official","note": "공식 기준 접수 기간은 1월 18일 ~ 3월 30일, 선착순 3,000명이에요. (코리아런에는 2월 22일 마감으로 적혀 있어요.)"},{"id": "korearun-41968","title": "희망드림 제24회 새벽강변 국제마라톤","eventDate": "2027-05-23T08:00","registrationStart": "2027-01-25","registrationEnd": "2027-02-26","registrationUrl": "http://amarunsb.com/","location": "여의도 한강 물빛광장","region": "서울","distances": ["Half","10K","5K","3K"],"organizer": "세계일보, (사)한국마라톤협회","description": "","images": [],"color": "#3D5A80","isFeatured": false,"sources": [{"name": "코리아런","url": "https://korearun.kr/marathon-calendar/41968/"}],"updatedAt": "2026-11-29","verified": "none","note": "공식 사이트가 아직 지난 대회(제23회) 안내라 확인하지 못했어요."}];
+
+/* 사진이 없을 때 쓰는 기본 썸네일 색 (각 대회는 color 값을 씀) */
+const DEFAULT_COVER = "#111111";
+const DIST_LABEL = { "5K": "5K", "10K": "10K", Half: "하프", Full: "풀" };
+const STATUS_LABEL = { soon: "접수예정", open: "접수중", urgent: "마감임박", closed: "마감" };
+
+let EVENTS = EMBEDDED_EVENTS;
+const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const WD = ["일","월","화","수","목","금","토"];
+const $ = (s) => document.querySelector(s);
+
+const now = new Date();
+const TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const state = {
+  y: TODAY.getFullYear(), m: TODAY.getMonth(), weekStart: startOfWeek(TODAY), sel: null,
+  view: "month", q: "", f: { region: [], dist: [], status: [] }, route: "home",
+};
+
+/* ---------- 날짜 유틸 ---------- */
+function parse(s) { const [d, t] = s.split("T"); const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd); }
+function startOfWeek(d) { const x = new Date(d); x.setDate(x.getDate() - x.getDay()); return x; }
+const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dayDiff = (a, b) => Math.round((b - a) / 86400000);
+const timeOf = (s) => (s.split("T")[1] || "");
+const eStart = (e) => parse(e.eventDate);
+const eEnd = (e) => parse(e.eventEndDate || e.eventDate);
+const fmt = (s) => { const d = parse(s); return `${d.getMonth() + 1}.${d.getDate()}(${WD[d.getDay()]})`; };
+const fmtFull = (s) => { const d = parse(s); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} (${WD[d.getDay()]})`; };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const eventRange = (e) => e.eventEndDate && key(eEnd(e)) !== key(eStart(e)) ? `${fmt(e.eventDate)} ~ ${fmt(e.eventEndDate)}` : fmt(e.eventDate);
+
+/* ---------- 접수 상태 (날짜로 자동 계산, 저장하지 않음) ---------- */
+function status(e) {
+  const rs = parse(e.registrationStart), re = parse(e.registrationEnd);
+  if (TODAY < rs) return { k: "soon", label: `접수예정 · ${fmt(e.registrationStart)} 오픈`, short: "접수예정" };
+  if (TODAY <= re) {
+    const left = dayDiff(TODAY, re);
+    if (left <= 3) return { k: "urgent", label: left === 0 ? "오늘 마감" : `마감임박 D-${left}`, short: "마감임박", left };
+    return { k: "open", label: `접수중 D-${left}`, short: "접수중", left };
+  }
+  if (TODAY <= eEnd(e)) return { k: "closed", label: "접수 마감", short: "마감" };
+  return { k: "done", label: "종료된 행사", short: "마감" };
+}
+const canApply = (e) => ["open", "urgent"].includes(status(e).k);
+// 최근 7일 안에 추가·변경된 대회인지 (NEW·정보 변경 배지)
+const isRecent = (iso) => !!iso && dayDiff(parse(iso), TODAY) <= 7;
+
+/* ---------- 저장 (localStorage) ---------- */
+const STORE = "runcal.saved";
+function getSaved() { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } }
+function setSaved(ids) { try { localStorage.setItem(STORE, JSON.stringify(ids)); } catch {} }
+let saved = getSaved();
+function toggleSave(id) {
+  const on = saved.includes(id);
+  saved = on ? saved.filter((x) => x !== id) : [...saved, id];
+  setSaved(saved);
+  toast(on ? "저장 목록에서 뺐어요" : "저장했어요 · 하단 ‘저장’ 탭에서 볼 수 있어요");
+  renderAll();
+}
+
+/* ---------- 캘린더 추가 (.ics + 구글 캘린더 링크) ---------- */
+const ymd = (d) => key(d).replace(/-/g, "");
+const plusDay = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+function icsTime(s) { const t = timeOf(s); return t ? ymd(parse(s)) + "T" + t.replace(":", "") + "00" : null; }
+function downloadIcs(e) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RUNCAL//KO", "CALSCALE:GREGORIAN",
+    "BEGIN:VTIMEZONE", "TZID:Asia/Seoul", "BEGIN:STANDARD", "DTSTART:19700101T000000", "TZOFFSETFROM:+0900", "TZOFFSETTO:+0900", "TZNAME:KST", "END:STANDARD", "END:VTIMEZONE"];
+  // 1) 대회 당일
+  const st = icsTime(e.eventDate);
+  L.push("BEGIN:VEVENT", `UID:${e.id}@runcal`, `DTSTAMP:${stamp}`);
+  if (st && !e.eventEndDate) {
+    L.push(`DTSTART;TZID=Asia/Seoul:${st}`, `DTEND;TZID=Asia/Seoul:${st.slice(0, 9)}${String(Math.min(23, +st.slice(9, 11) + 3)).padStart(2, "0")}${st.slice(11)}`);
+  } else {
+    L.push(`DTSTART;VALUE=DATE:${ymd(eStart(e))}`, `DTEND;VALUE=DATE:${ymd(plusDay(eEnd(e), 1))}`);
+  }
+  L.push(`SUMMARY:${icsEsc("🏃 " + e.title)}`, `LOCATION:${icsEsc(e.location)}`,
+    `DESCRIPTION:${icsEsc(`종목: ${e.distances.map((d) => DIST_LABEL[d] || d).join(", ")}\n신청: ${e.registrationUrl}`)}`, `URL:${e.registrationUrl}`,
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc("내일 " + e.title)}`, "END:VALARM", "END:VEVENT");
+  // 2) 접수 마감 알림
+  if (parse(e.registrationEnd) >= TODAY) {
+    L.push("BEGIN:VEVENT", `UID:${e.id}-deadline@runcal`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${ymd(parse(e.registrationEnd))}`, `DTEND;VALUE=DATE:${ymd(plusDay(parse(e.registrationEnd), 1))}`,
+      `SUMMARY:${icsEsc("⏰ " + e.title + " 접수 마감")}`, `DESCRIPTION:${icsEsc("오늘 접수 마감\n신청: " + e.registrationUrl)}`, `URL:${e.registrationUrl}`,
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc("내일 접수 마감: " + e.title)}`, "END:VALARM", "END:VEVENT");
+  }
+  L.push("END:VCALENDAR");
+  const blob = new Blob([L.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `${e.id}.ics`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast("캘린더 파일을 받았어요 · 열면 대회일과 접수 마감일이 추가돼요");
+}
+function gcalUrl(e) {
+  const st = icsTime(e.eventDate);
+  const dates = st && !e.eventEndDate ? `${st}/${st.slice(0, 9)}${String(Math.min(23, +st.slice(9, 11) + 3)).padStart(2, "0")}${st.slice(11)}`
+    : `${ymd(eStart(e))}/${ymd(plusDay(eEnd(e), 1))}`;
+  const p = new URLSearchParams({ action: "TEMPLATE", text: e.title, dates, ctz: "Asia/Seoul", location: e.location, details: `신청: ${e.registrationUrl}` });
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+
+/* ---------- 필터 & 검색 ---------- */
+function pass(e) {
+  const { region, dist, status: st } = state.f;
+  if (region.length && !region.includes(e.region)) return false;
+  if (dist.length && !e.distances.some((d) => dist.includes(d))) return false;
+  if (st.length) { const s = status(e).k; const k = s === "done" ? "closed" : s; if (!st.includes(k)) return false; }
+  const q = state.q.trim().toLowerCase();
+  if (q && !(`${e.title} ${e.titleEn || ""} ${e.organizer || ""} ${e.location}`.toLowerCase().includes(q))) return false;
+  return true;
+}
+const visible = () => EVENTS.filter(pass);
+const onDay = (e, d) => d >= eStart(e) && d <= eEnd(e);
+const inReg = (e, d) => d >= parse(e.registrationStart) && d <= parse(e.registrationEnd);
+const fCount = () => state.f.region.length + state.f.dist.length + state.f.status.length;
+const sortEv = (a, b) => (b.isFeatured - a.isFeatured) || a.eventDate.localeCompare(b.eventDate);
+
+/* ---------- 이미지 ---------- */
+/* 실제 이미지(e.images)가 있으면 그 사진을, 없으면 대회 색 + 대회명·날짜 텍스트만 씁니다.
+   이미지·포스터를 임의로 만들어 넣지 않습니다. */
+const coverColor = (e) => e.color || DEFAULT_COVER;
+function textOn(hex) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#111111" : "#ffffff";
+}
+const hasImg = (e, i = 0) => !!(e.images && e.images[i]);
+// 배경 레이어 + 글자색을 함께 돌려줍니다
+function cover(e, i = 0) {
+  const c = coverColor(e);
+  if (hasImg(e, i)) return { cls: "shade", style: `color:#fff;background:${c}`, layer: `<div class="ph-bg" style="background-image:url('${esc(e.images[i])}')"></div>` };
+  return { cls: "flat", style: `color:${textOn(c)};background:${c}`, layer: "" };
+}
+
+/* ---------- 렌더: 하이라이트 ---------- */
+function renderHighlights() {
+  const ms = new Date(state.y, state.m, 1), me = new Date(state.y, state.m + 1, 0);
+  let list = EVENTS.filter((e) => (e.isFeatured || e.influencers?.length) && eEnd(e) >= TODAY);
+  const thisMonth = list.filter((e) => (eStart(e) <= me && eEnd(e) >= ms) || (parse(e.registrationStart) <= me && parse(e.registrationEnd) >= ms));
+  if (thisMonth.length) list = thisMonth;
+  list.sort(sortEv);
+  $("#hlTitle").textContent = thisMonth.length ? "★ 이번 달 주목할 행사" : "★ 주목할 대형 행사";
+  $("#hl").innerHTML = list.map((e) => {
+    const s = status(e), cv = cover(e);
+    return `<button class="hl-card ${cv.cls}" data-id="${e.id}" style="${cv.style}">
+      ${cv.layer}
+      <div class="eyebrow">
+        ${e.isFeatured ? `<span class="badge feat">★ 대형 행사</span>` : ""}
+        ${e.influencers?.length ? `<span class="badge inf">인플루언서 참여</span>` : ""}
+        <span class="badge ${s.k}">${s.short}</span>
+      </div>
+      ${e.titleEn ? `<h3>${esc(e.titleEn)}</h3><div class="ko">${esc(e.title)}</div>` : `<h3 class="kr">${esc(e.title)}</h3>`}
+      <div class="when">${eventRange(e)} · ${esc(e.region)}</div>
+      <span class="pill sm go">자세히 보기</span>
+    </button>`;
+  }).join("");
+}
+
+/* ---------- 렌더: 달력 ---------- */
+function renderCal() {
+  const isWeek = state.view === "week";
+  $("#cal").hidden = state.view === "list";
+  let start, cells;
+  if (isWeek) {
+    start = new Date(state.weekStart); cells = 7;
+    const end = plusDay(start, 6);
+    $("#calTitle").innerHTML = `${MONTHS[start.getMonth()]}<small>${start.getMonth() + 1}.${start.getDate()} ~ ${end.getMonth() + 1}.${end.getDate()}</small>`;
+  } else {
+    const first = new Date(state.y, state.m, 1);
+    start = plusDay(first, -first.getDay());
+    const last = new Date(state.y, state.m + 1, 0);
+    cells = Math.ceil((first.getDay() + last.getDate()) / 7) * 7;
+    $("#calTitle").innerHTML = `${MONTHS[state.m]}<small>${state.y}년 ${state.m + 1}월</small>`;
+  }
+  const evs = visible();
+  // 접수 기간 띠: 모든 행사에 그리면 달력 전체가 덮이므로 ★ 대형 행사·저장한 행사만 (검색·필터로 3개 이하면 전부)
+  const bandEvs = evs.length <= 3 ? evs : evs.filter((e) => e.isFeatured || saved.includes(e.id));
+  let html = "";
+  for (let i = 0; i < cells; i++) {
+    const d = plusDay(start, i), k = key(d);
+    const ev = evs.filter((e) => onDay(e, d));
+    const reg = bandEvs.some((e) => inReg(e, d));
+    const regPrev = bandEvs.some((e) => inReg(e, plusDay(d, -1)));
+    const regNext = bandEvs.some((e) => inReg(e, plusDay(d, 1)));
+    const star = ev.some((e) => e.isFeatured);
+    const out = !isWeek && d.getMonth() !== state.m;
+    const cls = ["day", out && "out", d.getDay() === 0 && "sun", +d === +TODAY && "today", state.sel === k && "sel"].filter(Boolean).join(" ");
+    const bandCls = ["band", (!regPrev || d.getDay() === 0) && "s", (!regNext || d.getDay() === 6) && "e"].filter(Boolean).join(" ");
+    const marks = (star ? `<i class="mk star">★</i>` : "") + ev.filter((e) => !e.isFeatured).slice(0, 3).map(() => `<i class="mk"></i>`).join("");
+    html += `<button class="${cls}" data-d="${k}" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일, 대회 ${ev.length}개">
+      ${reg && !out ? `<i class="${bandCls}"></i>` : ""}<span class="num">${d.getDate()}</span><span class="marks">${marks}</span></button>`;
+  }
+  $("#grid").innerHTML = html;
+}
+
+/* ---------- 렌더: 카드 ---------- */
+const ICON_SAVE = (on) => `<svg viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
+function card(e) {
+  const s = status(e), d = eStart(e), isSaved = saved.includes(e.id), cv = cover(e);
+  return `<article class="card ${e.isFeatured ? "feat" : ""} ${state.route === "saved" && s.k === "urgent" ? "hot" : ""}">
+    <button class="thumb ${cv.cls}" data-id="${e.id}" aria-label="${esc(e.title)} 상세" style="${cv.style}">
+      ${cv.layer}
+      <span class="tt">${e.isFeatured ? "★ " : ""}${esc(e.title)}</span>
+      <span class="dt"><span class="m">${MONTHS[d.getMonth()]}</span><span class="d">${d.getDate()}</span></span>
+    </button>
+    <div class="card-body">
+      <button class="card-main" data-id="${e.id}">
+        <div class="badges">
+          <span class="badge ${s.k}">${s.k === "urgent" || s.k === "open" ? s.label : s.short}</span>
+          ${e.isFeatured ? `<span class="badge feat">★ 대형</span>` : ""}
+          ${e.influencers?.length ? `<span class="badge inf">인플루언서</span>` : ""}
+          ${isRecent(e.addedAt) ? `<span class="badge new">NEW</span>` : ""}
+          ${isRecent(e.changes?.date) ? `<span class="badge chg">정보 변경</span>` : ""}
+        </div>
+        <h3>${esc(e.title)}</h3>
+        <div class="periods">
+          <span><b>대회</b>${eventRange(e)}${timeOf(e.eventDate) && !e.eventEndDate ? " " + timeOf(e.eventDate) : ""}</span>
+          <span><b>접수</b>${fmt(e.registrationStart)} ~ ${fmt(e.registrationEnd)}</span>
+        </div>
+        <div class="meta">${esc(e.region)} · ${e.distances.map((x) => DIST_LABEL[x] || x).join(" / ")}</div>
+      </button>
+      <div class="card-act">
+        ${canApply(e) ? `<a class="pill sm dark" href="${esc(e.registrationUrl)}" target="_blank" rel="noopener">신청하기</a>`
+          : `<span class="pill sm off">${s.k === "soon" ? fmt(e.registrationStart) + " 오픈" : "접수 마감"}</span>`}
+        <button class="save-sq ${isSaved ? "on" : ""}" data-save="${e.id}" aria-label="${isSaved ? "저장 취소" : "저장"}">${ICON_SAVE(isSaved)}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* ---------- 렌더: 목록 ---------- */
+function renderList() {
+  let evs = visible(), title;
+  if (state.view === "list") {
+    evs = evs.filter((e) => eEnd(e) >= TODAY).sort((a, b) => a.eventDate.localeCompare(b.eventDate));
+    title = `다가오는 행사 ${evs.length}개`;
+    let html = "", lastM = "";
+    evs.forEach((e) => {
+      const d = eStart(e), mk = `${d.getFullYear()}년 ${d.getMonth() + 1}월`;
+      if (mk !== lastM) { html += `<div class="group-h">${mk}</div>`; lastM = mk; }
+      html += card(e);
+    });
+    $("#listTitle").textContent = title;
+    $("#list").innerHTML = html || empty("조건에 맞는 행사가 없어요.");
+    return;
+  }
+  let rs, re;
+  if (state.view === "week") { rs = new Date(state.weekStart); re = plusDay(rs, 6); title = "이번 주 행사"; }
+  else { rs = new Date(state.y, state.m, 1); re = new Date(state.y, state.m + 1, 0); title = `${state.m + 1}월 행사`; }
+  evs = evs.filter((e) => eStart(e) <= re && eEnd(e) >= rs).sort(sortEv);
+  $("#listTitle").textContent = `${title} ${evs.length}개`;
+  $("#list").innerHTML = evs.length ? evs.map(card).join("") : empty("이 기간에는 행사가 없어요.<br>다른 달이나 필터를 확인해 보세요.");
+}
+const empty = (t) => `<div class="empty">${t}</div>`;
+
+function renderSaved() {
+  const evs = EVENTS.filter((e) => saved.includes(e.id)).sort((a, b) => a.eventDate.localeCompare(b.eventDate));
+  const urgent = evs.filter((e) => status(e).k === "urgent");
+  $("#savedList").innerHTML = evs.length
+    ? (urgent.length ? `<div class="group-h" style="color:var(--red)">접수 마감이 가까워요</div>${urgent.map(card).join("")}<div class="group-h">개최일 순</div>` : "") +
+      evs.filter((e) => !urgent.includes(e)).map(card).join("")
+    : empty("아직 저장한 행사가 없어요.<br>행사 카드의 저장 버튼을 눌러 보세요.");
+  const c = $("#savedCount"); c.hidden = !saved.length; c.textContent = saved.length;
+}
+
+function renderFiltersUI() {
+  const chips = [];
+  Object.entries(state.f).forEach(([g, arr]) => arr.forEach((v) =>
+    chips.push(`<button data-rmf="${g}|${v}">${g === "dist" ? DIST_LABEL[v] : g === "status" ? STATUS_LABEL[v] : v} ✕</button>`)));
+  $("#activeF").innerHTML = chips.join("");
+  $("#activeF").hidden = !chips.length;
+  $("#fdot").hidden = !fCount();
+  document.querySelectorAll("#seg button").forEach((b) => b.classList.toggle("on", b.dataset.view === state.view));
+}
+
+function renderAbout() {
+  $("#srcList").innerHTML = Object.values(SRC).map((s) =>
+    `<a href="${s.url}" target="_blank" rel="noopener"><span><span class="n">${esc(s.name)}</span><br><span class="d">${esc(s.url.replace("https://", ""))}</span></span>
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`).join("");
+}
+
+function renderAll() {
+  renderHighlights(); renderFiltersUI(); renderCal(); renderList(); renderSaved();
+  if (sheetMode === "day") openDaySheet(state.sel, true);
+  if (openId) renderDetail(openId);
+}
+
+/* ---------- 바텀시트 ---------- */
+let sheetMode = null;
+function showSheet(title, body) {
+  $("#bsTitle").textContent = title; $("#bsBody").innerHTML = body;
+  $("#scrim").classList.add("show"); $("#bsheet").classList.add("show"); document.body.classList.add("lock");
+}
+function closeSheet() {
+  sheetMode = null; state.sel = null;
+  $("#scrim").classList.remove("show"); $("#bsheet").classList.remove("show");
+  if (!openId) document.body.classList.remove("lock");
+  renderCal();
+}
+function openDaySheet(k, refresh = false) {
+  if (!k) return;
+  sheetMode = "day";
+  const d = parse(k);
+  const evs = visible().filter((e) => onDay(e, d)).sort(sortEv);
+  const deadlines = visible().filter((e) => e.registrationEnd === k && !evs.includes(e));
+  const body = (evs.length ? `<div class="list">${evs.map(card).join("")}</div>` : empty("이 날 열리는 대회는 없어요.")) +
+    (deadlines.length ? `<div class="group-h" style="padding:20px 0 8px;color:var(--red)">이 날 접수 마감</div><div class="list">${deadlines.map(card).join("")}</div>` : "");
+  const title = `${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;
+  if (refresh) { $("#bsTitle").textContent = title; $("#bsBody").innerHTML = body; } else showSheet(title, body);
+}
+let draftF = null;
+function openFilterSheet() {
+  sheetMode = "filter";
+  draftF = JSON.parse(JSON.stringify(state.f));
+  paintFilterSheet(false);
+}
+function paintFilterSheet(refresh = true) {
+  const regions = [...new Set(EVENTS.map((e) => e.region))];
+  const grp = (g, title, items) => `<div class="fgroup"><h4>${title}</h4><div class="fchips">${items.map(([v, l]) =>
+    `<button class="chip ${draftF[g].includes(v) ? "on" : ""}" data-tf="${g}|${v}">${l}</button>`).join("")}</div></div>`;
+  const body = grp("status", "접수 상태", [["open", "접수중"], ["urgent", "마감임박"], ["soon", "접수예정"], ["closed", "마감"]]) +
+    grp("dist", "거리", [["5K", "5K"], ["10K", "10K"], ["Half", "하프"], ["Full", "풀코스"]]) +
+    grp("region", "지역", regions.map((r) => [r, r])) +
+    `<div class="fbtns"><button class="pill light" data-act="resetF">초기화</button><button class="pill dark" data-act="applyF">적용하기</button></div>`;
+  if (refresh) $("#bsBody").innerHTML = body; else showSheet("필터", body);
+}
+
+/* ---------- 상세 ---------- */
+let openId = null;
+function mdLite(s) {
+  return esc(s).split("\n").map((l) => l.startsWith("## ") ? `<h5>${l.slice(3)}</h5>` : l.startsWith("- ") ? `<li>${l.slice(2)}</li>` : l ? `<p>${l}</p>` : "")
+    .join("").replace(/(<li>.*?<\/li>)+/g, (m) => `<ul>${m}</ul>`);
+}
+function renderDetail(id) {
+  const e = EVENTS.find((x) => x.id === id);
+  if (!e) { closeDetail(); return; }
+  const s = status(e), isSaved = saved.includes(e.id);
+  // 실제 사진 수만큼만 슬라이드를 만들고, 사진이 없으면 대회 색 커버 1장만 씁니다
+  const n = Math.max(e.images?.length || 0, 1);
+  const slides = Array.from({ length: n }, (_, i) => { const cv = cover(e, i); return `<div class="slide ${cv.cls}" style="${cv.style}">${cv.layer}</div>`; }).join("");
+  const heroColor = hasImg(e) ? "#ffffff" : textOn(coverColor(e));
+  const dLeft = dayDiff(TODAY, eStart(e));
+  const regLeft = dayDiff(TODAY, parse(e.registrationEnd));
+  const t = timeOf(e.eventDate);
+  $("#sheet").innerHTML = `
+    <section class="carousel">
+      <div class="slides" id="slides">${slides}</div>
+      <button class="icon-btn white back" data-act="close" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      ${n > 1 ? `<span class="counter" id="counter">1 / ${n}</span>` : ""}
+      <div class="hero-txt" style="color:${heroColor}">
+        <div class="eyebrow">
+          ${e.isFeatured ? `<span class="badge feat">★ 대형 행사</span>` : ""}
+          <span class="badge ${s.k}">${s.label}</span>
+          ${e.distances.map((d) => `<span class="badge glass">${DIST_LABEL[d] || d}</span>`).join("")}
+          ${dLeft > 0 ? `<span class="badge glass">대회 D-${dLeft}</span>` : ""}
+        </div>
+        ${e.titleEn ? `<h1>${esc(e.titleEn)}</h1><div class="ko">${esc(e.title)}</div>` : `<h1 class="kr">${esc(e.title)}</h1>`}
+        <div class="when">${fmtFull(e.eventDate)}${e.eventEndDate ? " ~ " + fmt(e.eventEndDate) : ""} · ${esc(e.region)}</div>
+      </div>
+      ${n > 1 ? `<div class="dots" id="dots">${Array.from({ length: n }, (_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("")}</div>` : ""}
+    </section>
+
+    ${e.influencers?.length ? `<section class="block"><div class="inf-banner">
+      <div class="t">Run with them</div>
+      <div class="s">이 행사에 인플루언서가 함께해요</div>
+      <div class="inf-list">${e.influencers.map((p) => `
+        <a class="inf-row" href="https://www.instagram.com/${esc(p.instagram)}/" target="_blank" rel="noopener">
+          <span class="avatar" ${p.profileImage ? `style="background-image:url('${esc(p.profileImage)}')"` : ""}>${p.profileImage ? "" : esc(p.name[0])}</span>
+          <span><span class="n">${esc(p.name)}</span><br><span class="h">@${esc(p.instagram)}</span></span>
+          ${p.role ? `<span class="role">${esc(p.role)}</span>` : ""}
+        </a>`).join("")}</div>
+    </div></section>` : ""}
+
+    <section class="block">
+      <div class="infos">
+        <div class="info"><span class="ic">📅</span><span class="k">개최일</span><span class="v strong">${fmtFull(e.eventDate)}${t ? " " + t : ""}${e.eventEndDate ? `<small>~ ${fmtFull(e.eventEndDate)} ${timeOf(e.eventEndDate)}</small>` : ""}</span></div>
+        <div class="info"><span class="ic">📝</span><span class="k">접수 기간</span><span class="v">${fmtFull(e.registrationStart)} ~<br>${fmtFull(e.registrationEnd)}<span class="badge ${s.k}">${s.k === "soon" ? "접수예정" : regLeft >= 0 ? (regLeft === 0 ? "오늘 마감" : "D-" + regLeft) : "마감"}</span></span></div>
+        <div class="info"><span class="ic">📍</span><span class="k">장소</span><span class="v">${esc(e.location)}<small>${esc(e.region)}</small></span></div>
+        <div class="info"><span class="ic">🏃</span><span class="k">종목·참가비</span><span class="v">${e.distances.map((d) => DIST_LABEL[d] || d).join(" · ")}${e.fee ? `<small>${esc(e.fee)}</small>` : ""}</span></div>
+        ${e.organizer ? `<div class="info"><span class="ic">🏢</span><span class="k">주최·주관</span><span class="v">${esc(e.organizer)}</span></div>` : ""}
+        ${e.souvenir ? `<div class="info"><span class="ic">🎁</span><span class="k">기념품·혜택</span><span class="v">${esc(e.souvenir)}</span></div>` : ""}
+      </div>
+    </section>
+
+    ${isRecent(e.changes?.date) ? `<section class="block"><div class="notice chg"><b>${fmt(e.changes.date)} 정보가 바뀌었어요</b><ul>${e.changes.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></section>` : ""}
+    ${e.note ? `<section class="block"><div class="notice ${e.verified === "official" ? "ok" : ""}"><b>${e.verified === "official" ? "공식 정보로 수정" : "확인 필요"}</b> · ${esc(e.note)}</div></section>` : ""}
+
+    <section class="block"><h4>상세 설명</h4>${e.description
+      ? `<div class="desc">${mdLite(e.description)}</div>`
+      : `<div class="tbd">${e.fee ? "코스, 교통 같은" : "코스, 참가비, 기념품 같은"} 상세 정보는 아직 정리 전이에요.<br><a href="${esc(e.registrationUrl)}" target="_blank" rel="noopener">대회 공식 홈페이지</a>에서 확인하세요.</div>`}</section>
+
+    <p class="src">정보 출처: ${e.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(", ")}<br>
+      ${{ official: "✓ 공식 홈페이지에서 접수 기간을 확인했어요", partial: "△ 공식 홈페이지에서 일부만 확인했어요", none: "공식 홈페이지에서 접수 기간을 확인하지 못했어요" }[e.verified] || ""} (${fmtFull(e.updatedAt)})<br>
+      정확한 내용은 공식 신청 페이지에서 꼭 확인하세요.</p>
+    <p class="gcal">안드로이드라면 <a href="${gcalUrl(e)}" target="_blank" rel="noopener">구글 캘린더에 바로 추가</a></p>
+
+    <div class="cta-bar">
+      ${canApply(e) ? `<a class="pill dark" href="${esc(e.registrationUrl)}" target="_blank" rel="noopener">신청하러 가기</a>`
+        : `<span class="pill off">${s.k === "soon" ? fmt(e.registrationStart) + " 접수 오픈" : "접수 마감"}</span>`}
+      <button class="cta-ic ${isSaved ? "on" : ""}" data-save="${e.id}" aria-label="저장">${ICON_SAVE(isSaved)}저장</button>
+      <button class="cta-ic" data-act="ics" aria-label="캘린더에 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>캘린더</button>
+      <button class="cta-ic" data-act="share" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg>공유</button>
+    </div>`;
+  const sl = $("#slides");
+  if (n > 1) sl.addEventListener("scroll", () => {
+    const i = Math.round(sl.scrollLeft / sl.clientWidth);
+    $("#counter").textContent = `${i + 1} / ${n}`;
+    document.querySelectorAll("#dots i").forEach((d, j) => d.classList.toggle("on", j === i));
+  }, { passive: true });
+}
+function openDetail(id) {
+  if (sheetMode) closeSheet();
+  openId = id; renderDetail(id);
+  $("#detail").classList.add("show"); $("#sheet").scrollTop = 0; document.body.classList.add("lock");
+}
+function closeDetail() {
+  openId = null; $("#detail").classList.remove("show"); document.body.classList.remove("lock");
+}
+
+/* ---------- 라우팅 (#/ · #/event/id · #/saved · #/about) ---------- */
+let lastRoute = "#/";
+function route() {
+  const h = location.hash || "#/";
+  const m = h.match(/^#\/event\/(.+?)\/?$/);
+  if (m) { openDetail(decodeURIComponent(m[1])); return; }
+  if (openId) closeDetail();
+  const r = h.startsWith("#/saved") ? "saved" : h.startsWith("#/about") ? "about" : "home";
+  state.route = r; lastRoute = h;
+  $("#v-home").hidden = r !== "home"; $("#v-saved").hidden = r !== "saved"; $("#v-about").hidden = r !== "about";
+  document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === r));
+  renderSaved();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- 클릭 처리 ---------- */
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); }
+
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("[data-id],[data-d],[data-save],[data-act],[data-view],[data-tf],[data-rmf]");
+  if (!t) return;
+  if (t.dataset.save) { ev.preventDefault(); toggleSave(t.dataset.save); return; }
+  if (t.dataset.id) { location.hash = `#/event/${t.dataset.id}`; return; }
+  if (t.dataset.d) { state.sel = t.dataset.d; renderCal(); openDaySheet(t.dataset.d); return; }
+  if (t.dataset.view) {
+    state.view = t.dataset.view;
+    if (state.view === "week") {
+      const inMonth = TODAY.getMonth() === state.m && TODAY.getFullYear() === state.y;
+      state.weekStart = startOfWeek(inMonth ? TODAY : new Date(state.y, state.m, 1));
+    }
+    renderAll(); return;
+  }
+  if (t.dataset.tf) {
+    const [g, v] = t.dataset.tf.split("|");
+    draftF[g] = draftF[g].includes(v) ? draftF[g].filter((x) => x !== v) : [...draftF[g], v];
+    paintFilterSheet(); return;
+  }
+  if (t.dataset.rmf) {
+    const [g, v] = t.dataset.rmf.split("|");
+    state.f[g] = state.f[g].filter((x) => x !== v); renderAll(); return;
+  }
+  const act = t.dataset.act, e = EVENTS.find((x) => x.id === openId);
+  if (act === "close") { history.length > 1 && lastRoute ? (location.hash = lastRoute) : (location.hash = "#/"); }
+  else if (act === "closeSheet") closeSheet();
+  else if (act === "filters") openFilterSheet();
+  else if (act === "resetF") { draftF = { region: [], dist: [], status: [] }; paintFilterSheet(); }
+  else if (act === "applyF") { state.f = draftF; closeSheet(); renderAll(); toast(fCount() ? `필터 ${fCount()}개 적용` : "필터를 모두 껐어요"); }
+  else if (act === "ics" && e) downloadIcs(e);
+  else if (act === "share" && e) {
+    const url = location.href;
+    if (navigator.share) navigator.share({ title: e.title, text: `${e.title} · ${eventRange(e)}`, url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("링크를 복사했어요"), () => toast(url));
+    else toast(url);
+  }
+});
+$("#detail").addEventListener("click", (ev) => { if (ev.target.id === "detail") location.hash = lastRoute; });
+$("#prev").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
+function step(dir) {
+  if (state.view === "week") {
+    state.weekStart = plusDay(state.weekStart, dir * 7);
+    const mid = plusDay(state.weekStart, 3); state.y = mid.getFullYear(); state.m = mid.getMonth();
+  } else { state.m += dir; if (state.m < 0) { state.m = 11; state.y--; } if (state.m > 11) { state.m = 0; state.y++; } }
+  renderAll();
+}
+$("#q").addEventListener("input", (ev) => { state.q = ev.target.value; renderCal(); renderList(); });
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Escape") return;
+  if (sheetMode) closeSheet(); else if (openId) location.hash = lastRoute;
+});
+
+/* ---------- 시작 ---------- */
+async function init() {
+  try {
+    const r = await fetch("data/events.json", { cache: "no-store" });
+    if (r.ok) { const j = await r.json(); const arr = Array.isArray(j) ? j : j.events; if (arr?.length) EVENTS = arr; }
+  } catch { /* 파일로 바로 열면 내장 데이터를 씁니다 */ }
+  try {
+    const m = await fetch("data/meta.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null);
+    if (m?.updatedAt) {
+      const d = new Date(m.updatedAt);
+      $("#updated").textContent = `${d.getMonth() + 1}.${d.getDate()} 업데이트`;
+      $("#footUpdated").textContent = `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} 자동 업데이트`;
+    }
+  } catch { /* 업데이트 정보가 없으면 기본 문구 유지 */ }
+  renderAbout(); renderAll(); route();
+}
+init();
+</script>
+</body>
+</html>
