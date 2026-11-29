@@ -1,5 +1,234 @@
 [
   {
+    "id": "korearun-41879",
+    "title": "2026 원주 치악마라톤",
+    "eventDate": "2026-11-29",
+    "registrationStart": "2026-09-17",
+    "registrationEnd": "2026-11-03",
+    "registrationUrl": "http://wonju.raceplan.co.kr/",
+    "location": "원주종합운동장",
+    "region": "강원",
+    "distances": [
+      "Half",
+      "10K",
+      "5K"
+    ],
+    "organizer": "강원도민일보, 원주시육상연맹",
+    "description": "",
+    "images": [],
+    "color": "#6B4E3D",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41879/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41804",
+    "title": "가야왕도 김해 전국어울림 마라톤대회",
+    "eventDate": "2026-11-29",
+    "registrationStart": "2026-08-13",
+    "registrationEnd": "2026-10-25",
+    "registrationUrl": "http://gimhaemarathon.imweb.me/",
+    "location": "롯데워터파크 제3주차장",
+    "region": "경남",
+    "distances": [
+      "Half",
+      "10K",
+      "5K"
+    ],
+    "organizer": "김해시장애인육상연맹",
+    "description": "",
+    "images": [],
+    "color": "#3D5A80",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41804/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41759",
+    "title": "제14회 안중근 평화 마라톤",
+    "eventDate": "2026-11-29T07:30",
+    "registrationStart": "2026-07-31",
+    "registrationEnd": "2026-11-22",
+    "registrationUrl": "http://ajgrun.kr",
+    "location": "여의도공원 문화의마당",
+    "region": "서울",
+    "distances": [
+      "Half",
+      "10K",
+      "5K"
+    ],
+    "organizer": "안중근평화재단청년아카데미",
+    "description": "",
+    "images": [],
+    "color": "#E76F51",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41759/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41807",
+    "title": "2026 새한미디어 마라톤",
+    "eventDate": "2026-11-29T08:00",
+    "registrationStart": "2026-08-17",
+    "registrationEnd": "2026-11-16",
+    "registrationUrl": "http://sh-run.co.kr/",
+    "location": "평화의공원 평화광장",
+    "region": "서울",
+    "distances": [
+      "Half",
+      "10K",
+      "5K"
+    ],
+    "organizer": "새한일보",
+    "description": "",
+    "images": [],
+    "color": "#5B7DB1",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41807/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41898",
+    "title": "제9회 광진구청장배 육상대회",
+    "eventDate": "2026-11-29T08:30",
+    "registrationStart": "2026-09-28",
+    "registrationEnd": "2026-11-11",
+    "registrationUrl": "http://ksgaaf.co.kr/",
+    "location": "중곡동 중랑천 물놀이장 옆",
+    "region": "서울",
+    "distances": [
+      "10K"
+    ],
+    "organizer": "광진구체육회(광진구육상연맹)",
+    "description": "",
+    "images": [],
+    "color": "#B23A48",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41898/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41891",
+    "title": "2026 서울사랑마라톤",
+    "eventDate": "2026-11-29T09:00",
+    "registrationStart": "2026-09-22",
+    "registrationEnd": "2026-11-15",
+    "registrationUrl": "http://seoulloverun.com",
+    "location": "서울 성북구 석관동",
+    "region": "서울",
+    "distances": [
+      "Half",
+      "10K",
+      "5K"
+    ],
+    "organizer": "서울육상연맹",
+    "description": "",
+    "images": [],
+    "color": "#F28C8C",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41891/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41741",
+    "title": "2026 천안 희망나눔 마라톤",
+    "eventDate": "2026-11-29T09:00",
+    "registrationStart": "2026-07-31",
+    "registrationEnd": "2026-11-28",
+    "registrationUrl": "http://runwithus.co.kr",
+    "location": "천안 독립기념관",
+    "region": "충남",
+    "distances": [
+      "10K",
+      "5K",
+      "3.56K"
+    ],
+    "organizer": "주식회사 오소컴퍼니",
+    "description": "",
+    "images": [],
+    "color": "#F28C8C",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41741/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41810",
+    "title": "2026 정읍공동체 프리마켓 마라톤",
+    "eventDate": "2026-11-29T09:30",
+    "registrationStart": "2026-08-18",
+    "registrationEnd": "2026-11-15",
+    "registrationUrl": "http://www.xn--ob0bs4k27c8xc9da633vynbkyur2ft5hckl.kr/",
+    "location": "정읍천변 어린이전용축구장",
+    "region": "전북",
+    "distances": [
+      "10K",
+      "5K"
+    ],
+    "organizer": "대흥리마을공동체,정읍시공동체협",
+    "description": "",
+    "images": [],
+    "color": "#2E5E8C",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41810/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
     "id": "korearun-41867",
     "title": "제4회 가든파이브 라이프 레이스",
     "eventDate": "2026-12-05",
@@ -28,9 +257,40 @@
         "url": "https://korearun.kr/marathon-calendar/41867/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
-    "note": "공식 사이트에 정식 접수 마감(11월 2일)과 추가 접수(11월 19일) 공지가 있어요."
+    "addedAt": "",
+    "note": "공식 사이트에 정식 접수 마감(11월 2일)과 추가 접수(11월 19일) 공지가 있어요.",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41941",
+    "title": "2026 모악트레일런23K,10K",
+    "eventDate": "2026-12-05T08:00",
+    "registrationStart": "2026-10-26",
+    "registrationEnd": "2026-11-20",
+    "registrationUrl": "http://samsam3315.imweb.me/75",
+    "location": "대한민국술테마박물관",
+    "region": "전북",
+    "distances": [],
+    "organizer": "완주군/완주군체육회",
+    "description": "",
+    "images": [],
+    "color": "#3B5B3A",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "공식 홈페이지",
+        "url": "https://samsam3315.imweb.me/75"
+      },
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41941/"
+      }
+    ],
+    "verified": "partial",
+    "addedAt": "",
+    "note": "공식 포스터로 대회 날짜·장소만 확인했어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41911",
@@ -60,41 +320,47 @@
         "url": "https://korearun.kr/marathon-calendar/41911/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식: 신청은 11월 8일 마감, 추가 티켓은 11월 9일에 판매 후 마감됐어요."
+    "addedAt": "",
+    "note": "공식: 신청은 11월 8일 마감, 추가 티켓은 11월 9일에 판매 후 마감됐어요.",
+    "updatedAt": "2026-11-29"
   },
   {
-    "id": "korearun-41941",
-    "title": "2026 모악트레일런",
-    "eventDate": "2026-12-05T08:00",
-    "registrationStart": "2026-10-26",
-    "registrationEnd": "2026-11-20",
-    "registrationUrl": "http://samsam3315.imweb.me/75",
-    "location": "대한민국술테마박물관",
-    "region": "전북",
+    "id": "korearun-41833",
+    "title": "전국마라톤협회 2026 골드런 레이스",
+    "eventDate": "2026-12-05T09:00",
+    "registrationStart": "2026-08-31",
+    "registrationEnd": "2026-09-30",
+    "registrationUrl": "https://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb",
+    "location": "금산세계인삼엑스포광장",
+    "region": "충남",
     "distances": [
-      "23K",
-      "10K"
+      "Half",
+      "12K",
+      "10K",
+      "5K"
     ],
-    "organizer": "완주군/완주군체육회",
+    "organizer": "전국마라톤협회",
     "description": "",
     "images": [],
-    "color": "#3B5B3A",
+    "color": "#C9A227",
     "isFeatured": false,
     "sources": [
       {
         "name": "공식 홈페이지",
-        "url": "https://samsam3315.imweb.me/75"
+        "url": "https://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb"
       },
       {
         "name": "코리아런",
-        "url": "https://korearun.kr/marathon-calendar/41941/"
+        "url": "https://korearun.kr/marathon-calendar/41833/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "partial",
-    "note": "공식 포스터로 대회 날짜·장소만 확인했어요."
+    "verified": "official",
+    "fee": "하프 45,000~99,000원 · 12km 45,000~99,000원 · 10km 45,000~99,000원 · 5km 30,000~99,000원",
+    "souvenir": "티셔츠, 렛츠고 (블랙네온), 렛츠고 (화이트블루)",
+    "addedAt": "",
+    "note": "공식 공지 기준 신청·입금 최종 마감은 11월 20일이에요. (코리아런에는 11월 25일로 적혀 있어요.) 공식 기준 접수 마감은 2026-09-30이에요. (코리아런에는 2026-11-20로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41720",
@@ -125,42 +391,10 @@
         "url": "https://korearun.kr/marathon-calendar/41720/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
-    "note": "공식 사이트에 11월 17일 참가신청 마감 공지가 있어요."
-  },
-  {
-    "id": "korearun-41833",
-    "title": "전국마라톤협회 2026 골드런 레이스",
-    "eventDate": "2026-12-05T09:00",
-    "registrationStart": "2026-08-31",
-    "registrationEnd": "2026-11-20",
-    "registrationUrl": "http://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb",
-    "location": "금산세계인삼엑스포광장",
-    "region": "충남",
-    "distances": [
-      "Half",
-      "10K",
-      "5K"
-    ],
-    "organizer": "전국마라톤협회",
-    "description": "",
-    "images": [],
-    "color": "#C9A227",
-    "isFeatured": false,
-    "sources": [
-      {
-        "name": "공식 홈페이지",
-        "url": "https://mara1080.com/event/df4b4e7d-4fbc-4843-858c-f15c032e92cb"
-      },
-      {
-        "name": "코리아런",
-        "url": "https://korearun.kr/marathon-calendar/41833/"
-      }
-    ],
-    "updatedAt": "2026-11-29",
-    "verified": "official",
-    "note": "공식 공지 기준 신청·입금 최종 마감은 11월 20일이에요. (코리아런에는 11월 25일로 적혀 있어요.)"
+    "addedAt": "",
+    "note": "공식 사이트에 11월 17일 참가신청 마감 공지가 있어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41710",
@@ -190,9 +424,10 @@
         "url": "https://korearun.kr/marathon-calendar/41710/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식: 8월 24일 10시부터 선착순 마감이었어요. 마감일은 따로 적혀 있지 않아요. (코리아런에는 8월 1일~16일로 적혀 있어요.)"
+    "addedAt": "",
+    "note": "공식: 8월 24일 10시부터 선착순 마감이었어요. 마감일은 따로 적혀 있지 않아요. (코리아런에는 8월 1일~16일로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41860",
@@ -222,10 +457,11 @@
         "url": "https://korearun.kr/marathon-calendar/41860/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
     "fee": "10km · 5km 45,000원 (정가 50,000원)",
-    "note": "공식: 11월 22일까지 신청하면 기념품 택배, 11월 23일 이후 신청하면 대회 당일 수령이에요. 마감일은 따로 적혀 있지 않아 대회 전날로 표시했어요."
+    "addedAt": "",
+    "note": "공식: 11월 22일까지 신청하면 기념품 택배, 11월 23일 이후 신청하면 대회 당일 수령이에요. 마감일은 따로 적혀 있지 않아 대회 전날로 표시했어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41923",
@@ -256,9 +492,10 @@
         "url": "https://korearun.kr/marathon-calendar/41923/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "fee": "하프 40,000원 · 10km 40,000원 · 5km 20,000원"
+    "fee": "하프 40,000원 · 10km 40,000원 · 5km 20,000원",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41744",
@@ -288,10 +525,11 @@
         "url": "https://korearun.kr/marathon-calendar/41744/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
     "fee": "29,900원",
-    "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정)."
+    "addedAt": "",
+    "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정).",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41802",
@@ -321,8 +559,9 @@
         "url": "https://korearun.kr/marathon-calendar/41802/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "official"
+    "verified": "official",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41851",
@@ -353,9 +592,10 @@
         "url": "https://korearun.kr/marathon-calendar/41851/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
-    "note": "공식: 10월 1일(하프)부터 코스별로 차례로 선착순 접수했어요. 마감일은 적혀 있지 않아 코리아런 기준(10월 20일)으로 두었어요."
+    "addedAt": "",
+    "note": "공식: 10월 1일(하프)부터 코스별로 차례로 선착순 접수했어요. 마감일은 적혀 있지 않아 코리아런 기준(10월 20일)으로 두었어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41888",
@@ -385,8 +625,9 @@
         "url": "https://korearun.kr/marathon-calendar/41888/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "official"
+    "verified": "official",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41966",
@@ -416,8 +657,9 @@
         "url": "https://korearun.kr/marathon-calendar/41966/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "official"
+    "verified": "official",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41812",
@@ -447,10 +689,11 @@
         "url": "https://korearun.kr/marathon-calendar/41812/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
     "fee": "10km 50,000원",
-    "note": "공식: 2026년 7월부터 3,000명 선착순 모집이에요. 마감일은 적혀 있지 않아요."
+    "addedAt": "",
+    "note": "공식: 2026년 7월부터 3,000명 선착순 모집이에요. 마감일은 적혀 있지 않아요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41936",
@@ -480,9 +723,10 @@
         "url": "https://korearun.kr/marathon-calendar/41936/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식 홈페이지 공지 기준으로 접수 마감은 11월 30일이에요. (코리아런에는 11월 20일로 적혀 있어요.)"
+    "addedAt": "",
+    "note": "공식 홈페이지 공지 기준으로 접수 마감은 11월 30일이에요. (코리아런에는 11월 20일로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41866",
@@ -513,9 +757,10 @@
         "url": "https://korearun.kr/marathon-calendar/41866/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
-    "note": "공식: 9월 14일 10시부터 선착순 마감이에요. 정확한 마감일은 적혀 있지 않아요."
+    "addedAt": "",
+    "note": "공식: 9월 14일 10시부터 선착순 마감이에요. 정확한 마감일은 적혀 있지 않아요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41905",
@@ -547,9 +792,10 @@
         "url": "https://korearun.kr/marathon-calendar/41905/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
-    "note": "공식 사이트에 5·15·28km 접수 마감 안내가 있어요."
+    "addedAt": "",
+    "note": "공식 사이트에 5·15·28km 접수 마감 안내가 있어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41939",
@@ -575,9 +821,10 @@
         "url": "https://korearun.kr/marathon-calendar/41939/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "none",
-    "note": "공식 신청 페이지에 접수 기간이 글자로 나와 있지 않아 확인하지 못했어요."
+    "addedAt": "",
+    "note": "공식 신청 페이지에 접수 기간이 글자로 나와 있지 않아 확인하지 못했어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41784",
@@ -608,12 +855,13 @@
         "url": "https://korearun.kr/marathon-calendar/41784/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "official"
+    "verified": "official",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41951",
-    "title": "2026 이순신런페스타",
+    "title": "2026이순신런페스타",
     "eventDate": "2026-12-13T08:30",
     "registrationStart": "2026-11-03",
     "registrationEnd": "2026-12-02",
@@ -638,8 +886,9 @@
         "url": "https://korearun.kr/marathon-calendar/41951/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "official"
+    "verified": "official",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41935",
@@ -670,11 +919,12 @@
         "url": "https://korearun.kr/marathon-calendar/41935/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
     "fee": "하프 · 10km · 5km 모두 65,000원 (서해구민 60,000원)",
     "souvenir": "후드티, 동계 후드 장갑",
-    "note": "공식: 선착순 7,000명이고 마감일은 적혀 있지 않아요. 환불은 11월 27일 15시까지예요."
+    "addedAt": "",
+    "note": "공식: 선착순 7,000명이고 마감일은 적혀 있지 않아요. 환불은 11월 27일 15시까지예요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41642",
@@ -704,10 +954,11 @@
         "url": "https://korearun.kr/marathon-calendar/41642/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
     "fee": "30,100원",
-    "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정)."
+    "addedAt": "",
+    "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정).",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41914",
@@ -737,8 +988,9 @@
         "url": "https://korearun.kr/marathon-calendar/41914/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "partial"
+    "verified": "partial",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41745",
@@ -770,9 +1022,10 @@
         "url": "https://korearun.kr/marathon-calendar/41745/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
-    "note": "공식: 9월 14일 10시부터 5,000명 선착순 접수였어요. 정확한 마감일은 적혀 있지 않아요."
+    "addedAt": "",
+    "note": "공식: 9월 14일 10시부터 5,000명 선착순 접수였어요. 정확한 마감일은 적혀 있지 않아요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41787",
@@ -782,7 +1035,7 @@
     "registrationEnd": "2026-12-26",
     "registrationUrl": "http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336",
     "location": "경주남산 통일전주차장",
-    "region": "경북",
+    "region": "경기",
     "distances": [
       "18K",
       "10K"
@@ -802,10 +1055,11 @@
         "url": "https://korearun.kr/marathon-calendar/41787/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
+    "fee": "29,800원",
+    "addedAt": "",
     "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정). 코리아런에는 지역이 '경기'로 적혀 있지만 장소(경주 남산) 기준으로 경북으로 표기했어요.",
-    "fee": "29,800원"
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41942",
@@ -836,9 +1090,10 @@
         "url": "https://korearun.kr/marathon-calendar/41942/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "fee": "하프 · 10km · 5km 모두 50,000원"
+    "fee": "하프 · 10km · 5km 모두 50,000원",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41940",
@@ -868,10 +1123,11 @@
         "url": "https://korearun.kr/marathon-calendar/41940/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
     "fee": "5km 40,000원 (학생 20,000원) · 10km 50,000원",
-    "souvenir": "기념 티셔츠"
+    "souvenir": "기념 티셔츠",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41919",
@@ -879,7 +1135,7 @@
     "eventDate": "2027-01-10T09:00",
     "registrationStart": "2026-10-12",
     "registrationEnd": "2026-12-31",
-    "registrationUrl": "http://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af",
+    "registrationUrl": "https://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af",
     "location": "금산 인삼 엑스포광장 주차장",
     "region": "충남",
     "distances": [
@@ -902,10 +1158,12 @@
         "url": "https://korearun.kr/marathon-calendar/41919/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "fee": "5km 35,000원 · 10km 50,000원 · 하프 50,000원",
-    "note": "공식 기준 접수 마감은 12월 31일이에요. (코리아런에는 12월 30일로 적혀 있어요.)"
+    "fee": "하프 50,000원 · 10km 50,000원 · 5km 35,000원",
+    "souvenir": "경량패딩(블랙), 기능성티셔츠(긴팔)",
+    "addedAt": "",
+    "note": "공식 기준 접수 마감은 2026-12-31이에요. (코리아런에는 2026-12-30로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41944",
@@ -937,8 +1195,9 @@
         "url": "https://korearun.kr/marathon-calendar/41944/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "official"
+    "verified": "official",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41957",
@@ -969,8 +1228,9 @@
         "url": "https://korearun.kr/marathon-calendar/41957/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "official"
+    "verified": "official",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41931",
@@ -1001,18 +1261,20 @@
         "url": "https://korearun.kr/marathon-calendar/41931/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "코리아런의 링크가 다른 대회로 잘못 연결돼 있어 전마협 사이트에서 이 대회를 찾았어요. 공식 기준 접수 마감은 2027년 1월 1일이고, 하프 종목도 있어요.",
-    "fee": "5km 35,000원 · 10km 50,000원 · 하프 50,000원"
+    "fee": "하프 50,000원 · 10km 50,000원 · 5km 35,000원",
+    "souvenir": "기능성 티셔츠(긴팔), 네파 시계, 폴라폴리스 자켓",
+    "addedAt": "",
+    "note": "코리아런의 링크가 다른 대회로 잘못 연결돼 있어 전마협 사이트에서 이 대회 페이지를 찾았어요. 출처에 접수 마감일(2027-12-01)이 대회일보다 늦게 적혀 있어 대회 전날로 표시했어요. 공식 기준 접수 마감은 2027-01-01이에요. (코리아런에는 2027-02-12로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41877",
-    "title": "2027 전마협 청주 무심천 투데이 마라톤 (토)",
+    "title": "2027 전마협 청주 무심천 투데이 마라톤",
     "eventDate": "2027-02-20",
     "registrationStart": "2026-09-16",
     "registrationEnd": "2026-12-31",
-    "registrationUrl": "http://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617",
+    "registrationUrl": "https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617",
     "location": "청주 무심천 롤러스케이트장",
     "region": "충북",
     "distances": [
@@ -1035,9 +1297,12 @@
         "url": "https://korearun.kr/marathon-calendar/41877/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식 기준 접수 마감은 12월 31일이에요. (코리아런에는 12월 20일로 적혀 있어요.)"
+    "fee": "하프 50,000~99,000원 · 10km 50,000~99,000원 · 5km 35,000원",
+    "souvenir": "기능성 긴팔 티셔츠, 레츠고 마라톤화 (블랙/네온), 레츠고 마라톤화 (화이트/블루)",
+    "addedAt": "",
+    "note": "공식 기준 접수 마감은 2026-12-31이에요. (코리아런에는 2026-12-20로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41960",
@@ -1068,8 +1333,9 @@
         "url": "https://korearun.kr/marathon-calendar/41960/"
       }
     ],
-    "updatedAt": "2026-11-29",
-    "verified": "official"
+    "verified": "official",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41900",
@@ -1100,17 +1366,18 @@
         "url": "https://korearun.kr/marathon-calendar/41900/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "fee": "하프 40,000원 · 10km 30,000원 · 5km 20,000원 (학생 10,000원)"
+    "fee": "하프 40,000원 · 10km 30,000원 · 5km 20,000원 (학생 10,000원)",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41878",
-    "title": "2027 전마협 청주 무심천 투데이 마라톤 (일)",
+    "title": "2027 전마협 청주 무심천 투데이 마라톤",
     "eventDate": "2027-02-21",
     "registrationStart": "2026-09-17",
     "registrationEnd": "2026-12-31",
-    "registrationUrl": "http://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15",
+    "registrationUrl": "https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15",
     "location": "청주 무심천 롤러스케이트장",
     "region": "충북",
     "distances": [
@@ -1134,9 +1401,11 @@
         "url": "https://korearun.kr/marathon-calendar/41878/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식 기준 접수 마감은 12월 31일이고, 선착순 4,000명이 차면 바로 마감돼요."
+    "fee": "풀 55,000~104,000원 · 하프 50,000~99,000원 · 10km 50,000~99,000원 · 5km 35,000원",
+    "souvenir": "기능성 긴팔 티셔츠, 레츠고 마라톤화 (블랙/네온), 레츠고 마라톤화 (화이트/블루)",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41631",
@@ -1168,9 +1437,10 @@
         "url": "https://korearun.kr/marathon-calendar/41631/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
-    "note": "공식: 11월 23일 10시부터 3,000명 선착순 접수예요. 마감일은 공식 사이트에서 찾지 못해 코리아런 기준(1월 10일)으로 두었어요."
+    "addedAt": "",
+    "note": "공식: 11월 23일 10시부터 3,000명 선착순 접수예요. 마감일은 공식 사이트에서 찾지 못해 코리아런 기준(1월 10일)으로 두었어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41918",
@@ -1201,9 +1471,10 @@
         "url": "https://korearun.kr/marathon-calendar/41918/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식 홈페이지 기준: 10km·건강달리기 2차 접수 11.30(월) 10:00 ~ 12.1(화) 23:59. 풀코스 2차 접수(11.23~11.24)는 끝났어요. 1차 접수는 코리아런 기준 10.12~10.18이었어요."
+    "addedAt": "",
+    "note": "공식 홈페이지 기준: 10km·건강달리기 2차 접수 11.30(월) 10:00 ~ 12.1(화) 23:59. 풀코스 2차 접수(11.23~11.24)는 끝났어요. 1차 접수는 코리아런 기준 10.12~10.18이었어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41901",
@@ -1211,10 +1482,11 @@
     "eventDate": "2027-03-01T09:00",
     "registrationStart": "2026-10-06",
     "registrationEnd": "2026-12-30",
-    "registrationUrl": "http://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9",
+    "registrationUrl": "https://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9",
     "location": "뚝섬한강공원 수변무대",
     "region": "서울",
     "distances": [
+      "Full",
       "Half",
       "10K",
       "5K"
@@ -1234,15 +1506,16 @@
         "url": "https://korearun.kr/marathon-calendar/41901/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "fee": "5km 35,000원 · 10km 60,000원 · 하프 60,000원 · 풀 65,000원",
-    "souvenir": "3·1절 기념 티셔츠",
-    "note": "공식 기준 12월 30일까지 접수 중이에요. (코리아런에는 10월 12일 마감으로 적혀 있어요.)"
+    "fee": "풀 65,000원 · 하프 60,000원 · 10km 60,000원 · 5km 35,000원",
+    "souvenir": "3.1절 기념티셔츠",
+    "addedAt": "",
+    "note": "공식 기준 접수 마감은 2026-12-30이에요. (코리아런에는 2026-10-12로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41958",
-    "title": "2027 부천국제로드레이스",
+    "title": "2027 부천국제로드레이스, 건강달리기",
     "eventDate": "2027-03-07T08:00",
     "registrationStart": "2026-11-10",
     "registrationEnd": "2027-01-06",
@@ -1268,9 +1541,10 @@
         "url": "https://korearun.kr/marathon-calendar/41958/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "fee": "10km 50,000원 · 3.5km 건강달리기 40,000원"
+    "fee": "10km 50,000원 · 3.5km 건강달리기 40,000원",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41959",
@@ -1278,7 +1552,7 @@
     "eventDate": "2027-03-07T08:30",
     "registrationStart": "2026-11-04",
     "registrationEnd": "2027-01-31",
-    "registrationUrl": "http://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227",
+    "registrationUrl": "https://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227",
     "location": "무주 등나무운동장",
     "region": "전북",
     "distances": [
@@ -1301,11 +1575,12 @@
         "url": "https://korearun.kr/marathon-calendar/41959/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식 기준 접수 마감은 2027년 1월 31일이에요. (코리아런에는 '2월 31일'로 잘못 적혀 있어요.)",
-    "fee": "5km 35,000원 (무주군민 25,000원) · 10km 50,000원 · 하프 50,000원",
-    "souvenir": "기능성 러닝 셔츠(긴팔)"
+    "fee": "하프 50,000원 · 10km 50,000원 · 5km 25,000~35,000원",
+    "souvenir": "기능성 러닝 셔츠(긴팔), 월드런 고글",
+    "addedAt": "",
+    "note": "출처에 '2027년 2월 31일'이라는 없는 날짜가 적혀 있어 2월 28일로 표시했어요. 공식 기준 접수 마감은 2027-01-31이에요. (코리아런에는 2027-02-28로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41949",
@@ -1313,7 +1588,7 @@
     "eventDate": "2027-03-13T09:00",
     "registrationStart": "2026-10-29",
     "registrationEnd": "2027-01-31",
-    "registrationUrl": "http://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29",
+    "registrationUrl": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29",
     "location": "금산인삼엑스포주차장",
     "region": "충남",
     "distances": [
@@ -1336,10 +1611,12 @@
         "url": "https://korearun.kr/marathon-calendar/41949/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식 기준 접수 마감은 2027년 1월 31일이에요. (코리아런에는 2027년 12월 31일로 잘못 적혀 있어요.)",
-    "fee": "5km 40,000원 · 10km 50,000원 · 하프 50,000원"
+    "fee": "하프 50,000원 · 10km 50,000원 · 5km 15,000~40,000원",
+    "souvenir": "런닝화, 월드런 고글, 폴라폴리스 자켓",
+    "addedAt": "",
+    "note": "출처에 접수 마감일(2027-12-31)이 대회일보다 늦게 적혀 있어 대회 전날로 표시했어요. 공식 기준 접수 마감은 2027-01-31이에요. (코리아런에는 2027-03-12로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41626",
@@ -1347,14 +1624,14 @@
     "eventDate": "2027-03-21T07:30",
     "registrationStart": "2026-05-18",
     "registrationEnd": "2026-06-03",
-    "registrationUrl": "https://seoul-marathon.com",
+    "registrationUrl": "http://seoul-marathon.com",
     "location": "광화문광장 (풀코스) · 잠실종합운동장 (10km)",
     "region": "서울",
     "distances": [
       "Full",
       "10K"
     ],
-    "organizer": "동아일보, 서울시",
+    "organizer": "동아일보,서울시",
     "description": "",
     "images": [],
     "color": "#0A2A66",
@@ -1369,9 +1646,10 @@
         "url": "https://korearun.kr/marathon-calendar/41626/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식 기준 우선 접수는 5.18~5.22, 본 접수는 6.1~6.3이었어요. 집결 장소는 '예정'이에요. (코리아런에는 6.8~6.18로 적혀 있어요.)"
+    "addedAt": "",
+    "note": "공식 기준 우선 접수는 5.18~5.22, 본 접수는 6.1~6.3이었어요. 집결 장소는 '예정'이에요. (코리아런에는 6.8~6.18로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41875",
@@ -1379,7 +1657,7 @@
     "eventDate": "2027-03-28T08:30",
     "registrationStart": "2026-09-17",
     "registrationEnd": "2026-12-31",
-    "registrationUrl": "http://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a",
+    "registrationUrl": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a",
     "location": "영광 스포디움",
     "region": "전남",
     "distances": [
@@ -1402,11 +1680,12 @@
         "url": "https://korearun.kr/marathon-calendar/41875/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "fee": "5km 35,000원 · 10km 50,000원 · 하프 50,000원",
+    "fee": "하프 50,000원 · 10km 50,000원 · 5km 20,000~35,000원",
     "souvenir": "월드런 티셔츠",
-    "note": "공식 기준 12월 31일까지 접수 중이에요. (코리아런에는 10월 30일 마감으로 적혀 있어요.)"
+    "addedAt": "",
+    "note": "공식 기준 접수 마감은 2026-12-31이에요. (코리아런에는 2026-10-30로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41970",
@@ -1422,7 +1701,7 @@
       "10K",
       "5K"
     ],
-    "organizer": "인천K-마라톤조직위",
+    "organizer": "인천k-마라톤조직위",
     "description": "",
     "images": [],
     "color": "#2B59C3",
@@ -1437,9 +1716,10 @@
         "url": "https://korearun.kr/marathon-calendar/41970/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "partial",
-    "note": "공식: 정규 접수는 마감됐고, 취소·미입금분 추가 접수가 진행 중이에요. 장소는 '예정'이에요."
+    "addedAt": "",
+    "note": "공식: 정규 접수는 마감됐고, 취소·미입금분 추가 접수가 진행 중이에요. 장소는 '예정'이에요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41627",
@@ -1470,13 +1750,14 @@
         "url": "https://korearun.kr/marathon-calendar/41627/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식: 11월 1일 10시부터 선착순 9,500명 접수, 11월 4일 마감 안내가 올라와 있어요. (코리아런에는 2027년 2월 접수로 적혀 있어요.)"
+    "addedAt": "",
+    "note": "공식: 11월 1일 10시부터 선착순 9,500명 접수, 11월 4일 마감 안내가 올라와 있어요. (코리아런에는 2027년 2월 접수로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41946",
-    "title": "2027 강릉 옥계헌화로 11K RUN",
+    "title": "2027 강릉 옥계헌화로11k RUN,11k-개인,11k-커플런(2인-남,여)",
     "eventDate": "2027-04-24T08:30",
     "registrationStart": "2027-01-11",
     "registrationEnd": "2027-02-15",
@@ -1497,13 +1778,14 @@
         "url": "https://korearun.kr/marathon-calendar/41946/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "none",
-    "note": "공식 사이트가 아직 지난 대회(2026년 6월) 안내라 확인하지 못했어요."
+    "addedAt": "",
+    "note": "공식 사이트가 아직 지난 대회(2026년 6월) 안내라 확인하지 못했어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41971",
-    "title": "2027 통일기원 포항마라톤",
+    "title": "2027 통일기원포항마라톤",
     "eventDate": "2027-04-25T08:00",
     "registrationStart": "2026-12-01",
     "registrationEnd": "2027-01-31",
@@ -1526,9 +1808,10 @@
         "url": "https://korearun.kr/marathon-calendar/41971/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "none",
-    "note": "공식 사이트의 접수 안내가 아직 지난 대회(2025년 12월 접수) 기준이라 확인하지 못했어요."
+    "addedAt": "",
+    "note": "공식 사이트의 접수 안내가 아직 지난 대회(2025년 12월 접수) 기준이라 확인하지 못했어요.",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41967",
@@ -1545,7 +1828,7 @@
       "5K",
       "3K"
     ],
-    "organizer": "(사)소아암환우돕기 마라톤조직위",
+    "organizer": "(사)소아암환우돕기 마라조직위",
     "description": "",
     "images": [],
     "color": "#FFD166",
@@ -1560,9 +1843,10 @@
         "url": "https://korearun.kr/marathon-calendar/41967/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "official",
-    "note": "공식 기준 접수 기간은 1월 18일 ~ 3월 30일, 선착순 3,000명이에요. (코리아런에는 2월 22일 마감으로 적혀 있어요.)"
+    "addedAt": "",
+    "note": "공식 기준 접수 기간은 1월 18일 ~ 3월 30일, 선착순 3,000명이에요. (코리아런에는 2월 22일 마감으로 적혀 있어요.)",
+    "updatedAt": "2026-11-29"
   },
   {
     "id": "korearun-41968",
@@ -1590,8 +1874,93 @@
         "url": "https://korearun.kr/marathon-calendar/41968/"
       }
     ],
-    "updatedAt": "2026-11-29",
     "verified": "none",
-    "note": "공식 사이트가 아직 지난 대회(제23회) 안내라 확인하지 못했어요."
+    "addedAt": "",
+    "note": "공식 사이트가 아직 지난 대회(제23회) 안내라 확인하지 못했어요.",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41950",
+    "title": "2027 제3회 이순신트레일런,46",
+    "eventDate": "2027-09-26T08:30",
+    "registrationStart": "2027-07-01",
+    "registrationEnd": "2027-08-31",
+    "registrationUrl": "http://www.isunshintrail.com/",
+    "location": "아산시 신정호 공원",
+    "region": "충남",
+    "distances": [
+      "60K",
+      "30K"
+    ],
+    "organizer": "이순신트레일런 조직위원회",
+    "description": "",
+    "images": [],
+    "color": "#2F5D3A",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41950/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41236",
+    "title": "제7회 천안삼거리 흥타령울트라마라톤",
+    "eventDate": "2027-10-09T17:00",
+    "registrationStart": "2026-09-30",
+    "registrationEnd": "2026-09-30",
+    "registrationUrl": "http://www.chultra.kr/",
+    "location": "천안삼거리공원",
+    "region": "충남",
+    "distances": [
+      "100K",
+      "60K"
+    ],
+    "organizer": "천안삼거리흥타령울트라조직위",
+    "description": "",
+    "images": [],
+    "color": "#3A3A3A",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41236/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "korearun-41955",
+    "title": "2027 경포마라톤대회",
+    "eventDate": "2027-10-16T08:30",
+    "registrationStart": "2027-06-14",
+    "registrationEnd": "2027-07-21",
+    "registrationUrl": "http://www.경포마라톤.com",
+    "location": "강릉 경포해변 중앙광장",
+    "region": "강원",
+    "distances": [
+      "Half",
+      "10K"
+    ],
+    "organizer": "(주)강원도민일보",
+    "description": "",
+    "images": [],
+    "color": "#0F6E8C",
+    "isFeatured": false,
+    "sources": [
+      {
+        "name": "코리아런",
+        "url": "https://korearun.kr/marathon-calendar/41955/"
+      }
+    ],
+    "verified": "none",
+    "addedAt": "",
+    "updatedAt": "2026-11-29"
   }
 ]

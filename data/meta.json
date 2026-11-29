@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-11-29T21:16+09:00",
+  "count": 60,
+  "new": 0,
+  "changed": 0,
+  "sources": {
+    "korearun": {
+      "ok": true,
+      "count": 60
+    },
+    "mara1080": {
+      "ok": true,
+      "count": 9
+    }
+  }
+}
