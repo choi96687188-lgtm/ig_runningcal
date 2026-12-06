@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data index.html
+          git add data index.html images-web
           if git diff --cached --quiet; then
             echo "바뀐 데이터 없음"
           else
@@ -54,9 +54,35 @@ jobs:
             gh issue create --title "대회 정보 변경 알림 $(TZ=Asia/Seoul date +%F)" --body-file report.md
           fi
 
+  # 사진을 올리면(main 에 push) 수집 없이 사진만 붙이고 바로 배포
+  images:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==10.4.0
+      - name: Attach photos
+        run: python scripts/update.py --images-only
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data index.html images-web
+          if git diff --cached --quiet; then
+            echo "바뀐 사진 없음"
+          else
+            git commit -m "photos: attach uploaded images"
+            git pull --rebase -q origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+
   deploy:
-    needs: update
-    if: ${{ always() && (needs.update.result == 'success' || needs.update.result == 'skipped') }}
+    needs: [update, images]
+    if: ${{ always() && (needs.update.result == 'success' || needs.update.result == 'skipped') && (needs.images.result == 'success' || needs.images.result == 'skipped') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

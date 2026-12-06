@@ -380,7 +380,85 @@ def diff_fields(old, new):
     return out
 
 
-# ---------------------------------------------------------------- 6. index.html 내장 데이터
+# ---------------------------------------------------------------- 6. 사진 폴더 (images/<대회번호>/)
+IMG_DIR = ROOT / "images"
+WEB_DIR = ROOT / "images-web"   # 휴대폰에서 빨리 뜨도록 줄인 사본 (자동 생성)
+IMG_EXT = {".jpg", ".jpeg", ".png", ".webp"}
+IGNORE_FILES = {"readme.md", ".gitkeep", ".ds_store"}
+
+
+def find_images(kid):
+    """images/41784/아무이름.jpg (폴더 방식) 또는 images/41784-1.jpg (파일 이름 방식)을 이름 순서대로."""
+    files = []
+    d = IMG_DIR / kid
+    if d.is_dir():
+        files += sorted(p for p in d.iterdir() if p.is_file())
+    if IMG_DIR.is_dir():
+        files += sorted(p for p in IMG_DIR.iterdir()
+                        if p.is_file() and re.match(rf"^{kid}(?:[-_. ]|$)", p.stem + "."))
+    return files
+
+
+def web_copy(p, kid):
+    """가로 1200px 이하 JPEG 사본을 images-web/<대회번호>/ 에 만듭니다. Pillow가 없으면 원본을 씁니다."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return p.relative_to(ROOT).as_posix()
+    out = WEB_DIR / kid / (p.stem + ".jpg")
+    if not out.exists() or out.stat().st_mtime < p.stat().st_mtime:
+        with Image.open(p) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            im.thumbnail((1200, 2400))
+            out.parent.mkdir(parents=True, exist_ok=True)
+            im.save(out, "JPEG", quality=82, optimize=True, progressive=True)
+    return out.relative_to(ROOT).as_posix()
+
+
+def attach_images(events):
+    """각 대회에 사진을 붙이고, 쓸 수 없는 파일 목록을 돌려줍니다."""
+    problems, used = [], set()
+    known = {e["id"].replace("korearun-", "") for e in events}
+    for ev in events:
+        kid = ev["id"].replace("korearun-", "")
+        imgs = []
+        for p in find_images(kid):
+            rel = p.relative_to(ROOT).as_posix()
+            used.add(rel)
+            if p.name.lower() in IGNORE_FILES:
+                continue
+            if p.suffix.lower() not in IMG_EXT:
+                problems.append(f"{rel} — jpg·png·webp 파일만 쓸 수 있어요 (아이폰 HEIC는 jpg로 바꿔 올려 주세요)")
+                continue
+            try:
+                imgs.append(web_copy(p, kid))
+            except Exception as e:
+                problems.append(f"{rel} — 이미지를 열 수 없어요 ({e})")
+        ev["images"] = imgs
+    # 대회 번호와 맞지 않는 사진도 알려 줘요 (오타·지난 대회)
+    if IMG_DIR.is_dir():
+        for p in IMG_DIR.rglob("*"):
+            rel = p.relative_to(ROOT).as_posix()
+            if p.is_file() and rel not in used and p.name.lower() not in IGNORE_FILES:
+                m = re.match(r"^(\d+)", p.relative_to(IMG_DIR).parts[0])
+                if not m or m.group(1) not in known:
+                    problems.append(f"{rel} — 지금 목록에 없는 대회 번호예요 (번호 오타이거나 이미 끝난 대회)")
+    return problems
+
+
+def images_only():
+    """사진만 새로 올렸을 때: 수집 없이 사진만 붙이고 저장합니다."""
+    events = load_json(DATA / "events.json", [])
+    problems = attach_images(events)
+    write_json(DATA / "events.json", events)
+    embed_into_html(events)
+    with_photo = sum(1 for e in events if e["images"])
+    print(f"사진 붙이기 완료: 사진 있는 대회 {with_photo}개")
+    for line in problems:
+        print("  !", line)
+
+
+# ---------------------------------------------------------------- 7. index.html 내장 데이터
 def embed_into_html(events):
     html_path = ROOT / "index.html"
     s = html_path.read_text(encoding="utf-8")
@@ -464,6 +542,7 @@ async def main():
             ev.pop(k)
 
     events.sort(key=lambda e: (e["eventDate"], e["title"]))
+    image_problems = attach_images(events)
     write_json(DATA / "events.json", events)
     write_json(DATA / "watch.json", {k: v for k, v in watch.items() if k in {e["id"] for e in events}})
     write_json(DATA / "meta.json", {
@@ -490,6 +569,9 @@ async def main():
         for e, url, added in report_watch:
             lines.append(f"- **{e['title']}** — {url}")
             lines += [f"  - {l}" for l in added]
+    if image_problems:
+        lines.append(f"\n## 확인이 필요한 사진 {len(image_problems)}개")
+        lines += [f"- {l}" for l in image_problems]
     report = ROOT / "report.md"
     if lines:
         report.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -499,4 +581,7 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    if "--images-only" in sys.argv:
+        images_only()
+    else:
+        asyncio.run(main())
