@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-07T07:35+09:00",
+  "updatedAt": "2026-12-08T07:51+09:00",
   "count": 40,
   "new": 0,
   "changed": 2,
   "sources": {
     "korearun": {
       "ok": true,
-      "count": 47
+      "count": 40
     },
     "mara1080": {
       "ok": true,
