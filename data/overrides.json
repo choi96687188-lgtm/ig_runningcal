@@ -284,12 +284,15 @@
   "41960": {
     "color": "#FF8C42",
     "official": "https://hope-young.kr/",
-    "verified": "official"
+    "verified": "official",
+    "note": "공식 홈페이지 제목이 '2027 낭만러너'로 바뀌어 있어요. 대회명이 바뀌었는지 공식 페이지에서 확인해 주세요."
   },
   "41966": {
     "color": "#D7263D",
     "official": "https://hwaseongrace.com/",
-    "verified": "official"
+    "verified": "official",
+    "cancelled": true,
+    "note": "공식 홈페이지에 개최 취소 안내가 올라와 있어요 (2026.12.10 확인)."
   },
   "41967": {
     "color": "#FFD166",

@@ -109,9 +109,8 @@ def norm_dist(tokens):
 
 
 def clean_title(t):
-    t = re.split(r",,", t)[0]
-    t = re.sub(r"[,\s]+$", "", t)
-    return re.sub(r",\s*\d+$", "", t).strip()  # '이순신트레일런,46' 같은 꼬리 숫자 제거
+    # 코리아런은 '대회명,종목1,종목2' 처럼 부문을 쉼표로 붙여 적어요 → 첫 쉼표 앞까지만 대회명
+    return re.split(r",", t)[0].strip()
 
 
 def pick_color(title, location, idx):
@@ -297,6 +296,9 @@ def enrich_mara1080(ev):
                 sv.append(name)
     if sv:
         ev["souvenir"] = ", ".join(sv[:4])
+    banner = info.get("mainBannerMobileImageUrl") or info.get("mainBannerPcImageUrl")
+    if banner:
+        ev["_banner"] = banner  # 공식 대표 배너 (표지 후보)
     page = f"https://mara1080.com/event/{uid}"
     ev["registrationUrl"] = page
     ev["_official"] = page
@@ -400,11 +402,16 @@ def find_images(kid):
 
 
 def web_copy(p, kid):
-    """가로 1200px 이하 JPEG 사본을 images-web/<대회번호>/ 에 만듭니다. Pillow가 없으면 원본을 씁니다."""
+    """가로 1200px 이하 JPEG 사본을 images-web/<대회번호>/ 에 만듭니다.
+    이미 작은 JPEG(가로 1200px 이하, 450KB 이하)이면 사본 없이 원본을 씁니다. Pillow가 없어도 원본을 씁니다."""
     try:
         from PIL import Image, ImageOps
     except ImportError:
         return p.relative_to(ROOT).as_posix()
+    if p.suffix.lower() in (".jpg", ".jpeg") and p.stat().st_size <= 450_000:
+        with Image.open(p) as im:
+            if im.size[0] <= 1200:
+                return p.relative_to(ROOT).as_posix()
     out = WEB_DIR / kid / (p.stem + ".jpg")
     if not out.exists() or out.stat().st_mtime < p.stat().st_mtime:
         with Image.open(p) as im:
@@ -415,9 +422,11 @@ def web_copy(p, kid):
     return out.relative_to(ROOT).as_posix()
 
 
-def attach_images(events):
-    """각 대회에 사진을 붙이고, 쓸 수 없는 파일 목록을 돌려줍니다."""
-    problems, used = [], set()
+def attach_images(events, posters=None):
+    """각 대회에 사진을 붙이고, 쓸 수 없는 파일 목록을 돌려줍니다.
+    표지(00-poster)를 공식 홈페이지에서 가져왔다면 출처(imageSource)도 붙입니다."""
+    posters = posters if posters is not None else load_json(DATA / "posters.json", {})
+    problems, used, web_used = [], set(), set()
     known = {e["id"].replace("korearun-", "") for e in events}
     for ev in events:
         kid = ev["id"].replace("korearun-", "")
@@ -435,6 +444,17 @@ def attach_images(events):
             except Exception as e:
                 problems.append(f"{rel} — 이미지를 열 수 없어요 ({e})")
         ev["images"] = imgs
+        web_used.update(imgs)
+        src = posters.get(kid, {}).get("page")
+        if src and any("00-poster" in i for i in imgs):
+            ev["imageSource"] = src
+        else:
+            ev.pop("imageSource", None)
+    # 더 이상 쓰지 않는 줄인 사본 정리
+    if WEB_DIR.is_dir():
+        for p in WEB_DIR.rglob("*"):
+            if p.is_file() and p.relative_to(ROOT).as_posix() not in web_used:
+                p.unlink()
     # 대회 번호와 맞지 않는 사진도 알려 줘요 (오타·지난 대회)
     if IMG_DIR.is_dir():
         for p in IMG_DIR.rglob("*"):
@@ -444,6 +464,109 @@ def attach_images(events):
                 if not m or m.group(1) not in known:
                     problems.append(f"{rel} — 지금 목록에 없는 대회 번호예요 (번호 오타이거나 이미 끝난 대회)")
     return problems
+
+
+POSTER_JS = r"""() => {
+  const A = (u) => { try { return new URL(u, location.href).href } catch (e) { return '' } };
+  const bad = /logo|icon|favicon|btn|sponsor|bib|map|course|medal|qr|kakao|naver|insta|facebook|popup|notice/i;
+  const imgs = [];
+  for (const i of document.images) {
+    const s = i.currentSrc || i.src;
+    if (!/^https?:/.test(s) || bad.test(s)) continue;
+    if (i.naturalWidth >= 600 && i.naturalHeight >= 600) imgs.push({ s, w: i.naturalWidth, h: i.naturalHeight });
+  }
+  const p = imgs.filter((x) => x.h / x.w >= 1.2 && x.h / x.w <= 1.65).sort((a, b) => b.w * b.h - a.w * a.h)[0];
+  const og = A(document.querySelector("meta[property='og:image']")?.content || '');
+  return { poster: p ? p.s : '', og: (/^https?:/.test(og) && !bad.test(og) && !/\/$/.test(og)) ? og : '', title: document.title || '' };
+}"""
+POSTER_RETRY_DAYS = 14
+_robots = {}
+
+
+def robots_ok(url):
+    """그 사이트의 robots.txt가 수집을 막고 있으면 False."""
+    import urllib.robotparser
+    from urllib.parse import urlparse
+    u = urlparse(url)
+    base = f"{u.scheme}://{u.netloc}"
+    if base not in _robots:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            req = urllib.request.Request(base + "/robots.txt", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                rp.parse(r.read().decode("utf-8", "ignore").splitlines())
+        except Exception:
+            rp.parse([])  # robots.txt가 없으면 허용
+        _robots[base] = rp
+    return _robots[base].can_fetch("RUNCAL-updater", url)
+
+
+def save_poster(img_url, referer, kid):
+    """표지 이미지를 받아 images/<번호>/00-poster.jpg 로 저장 (가로 최대 1200px)."""
+    import io
+    from PIL import Image, ImageOps
+    req = urllib.request.Request(img_url, headers={"User-Agent": UA, "Referer": referer, "Accept": "image/*,*/*"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        if not r.headers.get("Content-Type", "").startswith("image/"):
+            raise ValueError("이미지가 아니에요")
+        data = r.read(15_000_001)
+    if len(data) > 15_000_000:
+        raise ValueError("파일이 너무 커요")
+    with Image.open(io.BytesIO(data)) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        if im.size[0] < 500 or im.size[1] < 300:
+            raise ValueError(f"너무 작아요 {im.size}")
+        im.thumbnail((1200, 2400))
+        out = IMG_DIR / kid / "00-poster.jpg"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im.save(out, "JPEG", quality=82, optimize=True, progressive=True)
+
+
+async def auto_posters(browser, events, posters):
+    """표지가 없는 대회는 공식 홈페이지의 포스터(세로 이미지) 또는 대표 공유 이미지(og:image)를 가져옵니다.
+    한 번 가져온 뒤 사람이 지우면 다시 가져오지 않습니다. 가져온 것은 이슈로 알려 확인받습니다."""
+    got = []
+    for ev in events:
+        kid = ev["id"].replace("korearun-", "")
+        if find_images(kid):
+            continue
+        rec = posters.get(kid)
+        if rec and (rec.get("image") or rec.get("skipped")):
+            continue  # 이미 가져왔다가 지웠거나, 사람이 보류한 대회
+        if rec and rec.get("tried", "") > (TODAY - dt.timedelta(days=POSTER_RETRY_DAYS)).isoformat():
+            continue
+        page_url = ev.get("_official") or ev["registrationUrl"]
+        if not page_url or "korearun.kr" in page_url:
+            continue
+        try:
+            img, why = "", ""
+            if ev.get("_banner"):
+                img = ev["_banner"]
+            else:
+                if not robots_ok(page_url):
+                    raise ValueError("robots.txt가 수집을 막고 있어요")
+                page = await browser.new_page(user_agent=UA)
+                try:
+                    await page.goto(page_url, wait_until="domcontentloaded", timeout=30000)
+                    await page.wait_for_timeout(2000)
+                    found = await page.evaluate(POSTER_JS)
+                finally:
+                    await page.close()
+                years = set(re.findall(r"20\d\d", found.get("title", "")))
+                if years and ev["eventDate"][:4] not in years:
+                    raise ValueError(f"홈페이지가 아직 지난 대회({', '.join(sorted(years))}) 안내예요")
+                img = found.get("poster") or found.get("og")
+            if not img:
+                raise ValueError("표지로 쓸 이미지를 찾지 못했어요")
+            if not robots_ok(img):
+                raise ValueError("이미지 주소를 robots.txt가 막고 있어요")
+            save_poster(img, page_url, kid)
+            posters[kid] = {"page": page_url, "image": img, "fetchedAt": TODAY.isoformat(), "checked": False}
+            got.append((ev, page_url, img))
+        except Exception as e:
+            posters[kid] = {"tried": TODAY.isoformat(), "reason": str(e)[:120]}
+        await asyncio.sleep(0.5)
+    return got
 
 
 def images_only():
@@ -505,6 +628,12 @@ async def main():
         sources["mara1080"] = {"ok": True, "count": sum(1 for e in events if MARA_RE.search(e.get("_official") or e["registrationUrl"]))}
 
         report_watch = await watch_official(browser, events, watch)
+        posters = load_json(DATA / "posters.json", {})
+        try:
+            report_posters = await auto_posters(browser, events, posters)
+        except Exception as e:  # 표지 가져오기가 실패해도 업데이트는 계속
+            print(f"[표지] 실패: {e}")
+            report_posters = []
         await browser.close()
 
     # 어제와 비교: 새 대회 / 바뀐 항목 / 사라진 대회
@@ -542,7 +671,8 @@ async def main():
             ev.pop(k)
 
     events.sort(key=lambda e: (e["eventDate"], e["title"]))
-    image_problems = attach_images(events)
+    image_problems = attach_images(events, posters)
+    write_json(DATA / "posters.json", dict(sorted(posters.items())))
     write_json(DATA / "events.json", events)
     write_json(DATA / "watch.json", {k: v for k, v in watch.items() if k in {e["id"] for e in events}})
     write_json(DATA / "meta.json", {
@@ -569,6 +699,10 @@ async def main():
         for e, url, added in report_watch:
             lines.append(f"- **{e['title']}** — {url}")
             lines += [f"  - {l}" for l in added]
+    if report_posters:
+        lines.append(f"\n## 공식 홈페이지에서 자동으로 가져온 표지 {len(report_posters)}개 (맞는지 확인해 주세요)")
+        lines.append("틀린 이미지면 관리자 페이지 → 사진 바꾸기·지우기에서 `00-poster.jpg`를 지우세요. 지운 표지는 다시 가져오지 않아요.")
+        lines += [f"- **{e['title']}** — 이미지: {img} (페이지: {page})" for e, page, img in report_posters]
     if image_problems:
         lines.append(f"\n## 확인이 필요한 사진 {len(image_problems)}개")
         lines += [f"- {l}" for l in image_problems]
