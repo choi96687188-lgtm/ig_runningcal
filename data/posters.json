@@ -1,4 +1,8 @@
 {
+  "41236": {
+    "tried": "2026-12-11",
+    "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://www.chultra.kr/\", waiting until \"domcontentloaded\"\n"
+  },
   "41626": {
     "tried": "2026-12-10",
     "skipped": "공식 홈페이지 대표 이미지가 지난 대회(2026) 것이에요"
@@ -15,6 +19,10 @@
     "fetchedAt": "2026-12-10",
     "checked": true
   },
+  "41642": {
+    "tried": "2026-12-11",
+    "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=335\", waiti"
+  },
   "41745": {
     "page": "https://jinma.co.kr/",
     "image": "https://jinma.co.kr/ko/images/company_img.jpg",
@@ -27,6 +35,10 @@
     "fetchedAt": "2026-12-06",
     "checked": true,
     "note": "운영자가 직접 올린 포스터"
+  },
+  "41787": {
+    "tried": "2026-12-11",
+    "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336\", waiti"
   },
   "41812": {
     "page": "https://gibukidsrun.kr/",
@@ -72,6 +84,14 @@
     "tried": "2026-12-10",
     "skipped": "공식 홈페이지에 공지·로고 이미지만 있어요"
   },
+  "41914": {
+    "tried": "2026-12-11",
+    "reason": "이미지가 아니에요"
+  },
+  "41918": {
+    "tried": "2026-12-11",
+    "reason": "표지로 쓸 이미지를 찾지 못했어요"
+  },
   "41919": {
     "page": "https://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af",
     "image": "https://cdn.mara1080.com/IMAGE/EVENT/153e6410-d161-4ad0-a85a-6ea7e0218a84_2027_%EC%A0%84%EB%A7%88%ED%98%91_%EC%83%88%ED%95%B4.png",
@@ -96,6 +116,12 @@
     "fetchedAt": "2026-12-10",
     "checked": true
   },
+  "41939": {
+    "page": "http://order.doortoout.com/12/8/78",
+    "image": "https://order.doortoout.com/og/og-default.png",
+    "fetchedAt": "2026-12-11",
+    "checked": false
+  },
   "41940": {
     "page": "http://r.dgrunner.co.kr/",
     "image": "http://r.dgrunner.co.kr/images/2027-main2.jpg",
@@ -108,17 +134,33 @@
     "fetchedAt": "2026-12-10",
     "checked": true
   },
+  "41944": {
+    "tried": "2026-12-11",
+    "reason": "표지로 쓸 이미지를 찾지 못했어요"
+  },
+  "41946": {
+    "tried": "2026-12-11",
+    "reason": "'latin-1' codec can't encode characters in position 11-15: ordinal not in range(256)"
+  },
   "41949": {
     "page": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29",
     "image": "https://cdn.mara1080.com/IMAGE/EVENT/a14406c0-6e00-4799-af82-678d9e566573_%EB%B0%B0%EB%84%88_.jpg",
     "fetchedAt": "2026-12-10",
     "checked": true
   },
+  "41950": {
+    "tried": "2026-12-11",
+    "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://www.isunshintrail.com/\", waiting until \"domcontentl"
+  },
   "41951": {
     "page": "http://yssmarathon.com/",
     "image": "http://yssmarathon.com/wp-content/themes/yss-marathon/assets/hero-statue-dawn.jpg?ver=1.0.52",
     "fetchedAt": "2026-12-10",
     "checked": true
+  },
+  "41955": {
+    "tried": "2026-12-11",
+    "reason": "'latin-1' codec can't encode characters in position 11-15: ordinal not in range(256)"
   },
   "41957": {
     "page": "https://polarbearrun.kr/",
@@ -142,16 +184,30 @@
     "tried": "2026-12-10",
     "skipped": "공식 홈페이지 제목이 '2027 낭만러너'로 대회명과 달라 보류했어요"
   },
+  "41966": {
+    "page": "https://hwaseongrace.com/",
+    "image": "https://hwaseongrace.com/assets/img/og-image.jpg",
+    "fetchedAt": "2026-12-11",
+    "checked": false
+  },
   "41967": {
     "page": "https://soaam.runningdr.co.kr/",
     "image": "https://soaam.runningdr.co.kr/images/og_image.png?2026083001&og=20261112-soaam",
     "fetchedAt": "2026-12-10",
     "checked": true
   },
+  "41968": {
+    "tried": "2026-12-11",
+    "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://amarunsb.com/\", waiting until \"domcontentloaded\"\n"
+  },
   "41970": {
     "page": "https://k-player.or.kr/incheon2027",
     "image": "https://k-player.or.kr/incheon2027/og/og-incheon2027.jpg",
     "fetchedAt": "2026-12-10",
     "checked": true
+  },
+  "41971": {
+    "tried": "2026-12-11",
+    "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://www.phrun.co.kr/\", waiting until \"domcontentloaded\""
   }
 }
