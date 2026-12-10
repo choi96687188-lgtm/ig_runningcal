@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "0 22 * * *"      # UTC 22:00 = 한국시간 다음 날 07:00 (GitHub 사정으로 몇 분~수십 분 늦을 수 있음)
   workflow_dispatch:           # Actions 탭에서 손으로 실행
+    inputs:
+      collect:
+        description: "대회 정보 새로 모으기 (끄면 지금 내용 그대로 다시 배포만)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write   # 업데이트한 데이터를 커밋
@@ -21,7 +26,7 @@ concurrency:
 
 jobs:
   update:
-    if: github.event_name != 'push'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.collect)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -95,5 +100,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # 업로드 직후 GitHub가 파일을 아직 못 찾는 경우가 있어 잠깐 기다렸다가 배포하고, 실패하면 한 번 더 시도
+      - run: sleep 20
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
