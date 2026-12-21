@@ -31,7 +31,7 @@
     "fee": "29,800원",
     "addedAt": "",
     "note": "공식: 대회 날짜·장소·참가비는 확인했어요. 접수 마감일은 적혀 있지 않아요 (현장접수 10명 한정). 코리아런에는 지역이 '경기'로 적혀 있지만 장소(경주 남산) 기준으로 경북으로 표기했어요.",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41942",
@@ -67,7 +67,7 @@
     "verified": "official",
     "fee": "하프 · 10km · 5km 모두 50,000원",
     "addedAt": "",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "http://www.xn--zl2bt5ndwfh3g20k.kr/"
   },
   {
@@ -104,7 +104,7 @@
     "fee": "5km 40,000원 (학생 20,000원) · 10km 50,000원",
     "souvenir": "기념 티셔츠",
     "addedAt": "",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "http://r.dgrunner.co.kr/"
   },
   {
@@ -149,7 +149,7 @@
       ]
     },
     "note": "공식 기준 접수 마감은 2026-12-22이에요. (코리아런에는 2026-12-30로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af"
   },
   {
@@ -184,7 +184,7 @@
     ],
     "verified": "official",
     "addedAt": "",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41957",
@@ -219,7 +219,7 @@
     ],
     "verified": "official",
     "addedAt": "",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://polarbearrun.kr/"
   },
   {
@@ -258,7 +258,7 @@
     "souvenir": "기능성 티셔츠(긴팔), 네파 시계, 폴라폴리스 자켓",
     "addedAt": "",
     "note": "코리아런의 링크가 다른 대회로 잘못 연결돼 있어 전마협 사이트에서 이 대회 페이지를 찾았어요. 출처에 접수 마감일(2027-12-01)이 대회일보다 늦게 적혀 있어 대회 전날로 표시했어요. 공식 기준 접수 마감은 2027-01-01이에요. (코리아런에는 2027-02-12로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168"
   },
   {
@@ -297,7 +297,7 @@
     "souvenir": "기능성 긴팔 티셔츠, 레츠고 마라톤화 (블랙/네온), 레츠고 마라톤화 (화이트/블루)",
     "addedAt": "",
     "note": "공식 기준 접수 마감은 2026-12-31이에요. (코리아런에는 2026-12-20로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617"
   },
   {
@@ -332,7 +332,7 @@
     "verified": "official",
     "addedAt": "",
     "note": "공식 홈페이지 제목이 '2027 낭만러너'로 바뀌어 있어요. 대회명이 바뀌었는지 공식 페이지에서 확인해 주세요.",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41900",
@@ -366,7 +366,7 @@
     "verified": "official",
     "fee": "하프 40,000원 · 10km 30,000원 · 5km 20,000원 (학생 10,000원)",
     "addedAt": "",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41878",
@@ -404,7 +404,7 @@
     "fee": "풀 55,000~104,000원 · 하프 50,000~99,000원 · 10km 50,000~99,000원 · 5km 35,000원",
     "souvenir": "기능성 긴팔 티셔츠, 레츠고 마라톤화 (화이트/블루), 레츠고 마라톤화 (블랙/네온)",
     "addedAt": "",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15"
   },
   {
@@ -442,7 +442,7 @@
     "verified": "partial",
     "addedAt": "",
     "note": "공식: 11월 23일 10시부터 3,000명 선착순 접수예요. 마감일은 공식 사이트에서 찾지 못해 코리아런 기준(1월 10일)으로 두었어요.",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://dkrun.co.kr/"
   },
   {
@@ -483,7 +483,7 @@
       ]
     },
     "note": "공식 홈페이지 기준: 10km·건강달리기 2차 접수 11.30(월) 10:00 ~ 12.1(화) 23:59. 풀코스 2차 접수(11.23~11.24)는 끝났어요. 1차 접수는 코리아런 기준 10.12~10.18이었어요.",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41901",
@@ -522,7 +522,7 @@
     "souvenir": "3.1절 기념티셔츠",
     "addedAt": "",
     "note": "공식 기준 접수 마감은 2026-12-09이에요. (코리아런에는 2026-10-12로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9"
   },
   {
@@ -558,7 +558,7 @@
     "verified": "official",
     "fee": "10km 50,000원 · 3.5km 건강달리기 40,000원",
     "addedAt": "",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://bskrun.co.kr/"
   },
   {
@@ -597,7 +597,7 @@
     "souvenir": "기능성 러닝 셔츠(긴팔), 월드런 고글",
     "addedAt": "",
     "note": "출처에 '2027년 2월 31일'이라는 없는 날짜가 적혀 있어 2월 28일로 표시했어요. 공식 기준 접수 마감은 2027-01-31이에요. (코리아런에는 2027-02-28로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227"
   },
   {
@@ -636,7 +636,7 @@
     "souvenir": "런닝화, 월드런 고글, 폴라폴리스 자켓",
     "addedAt": "",
     "note": "출처에 접수 마감일(2027-12-31)이 대회일보다 늦게 적혀 있어 대회 전날로 표시했어요. 공식 기준 접수 마감은 2027-01-31이에요. (코리아런에는 2027-03-12로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29"
   },
   {
@@ -670,7 +670,7 @@
     "verified": "official",
     "addedAt": "",
     "note": "공식 기준 우선 접수는 5.18~5.22, 본 접수는 6.1~6.3이었어요. 집결 장소는 '예정'이에요. (코리아런에는 6.8~6.18로 적혀 있어요.)",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41875",
@@ -708,7 +708,7 @@
     "souvenir": "월드런 티셔츠",
     "addedAt": "",
     "note": "공식 기준 접수 마감은 2026-12-31이에요. (코리아런에는 2026-10-30로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a"
   },
   {
@@ -745,7 +745,7 @@
     "verified": "partial",
     "addedAt": "",
     "note": "공식: 정규 접수는 마감됐고, 취소·미입금분 추가 접수가 진행 중이에요. 장소는 '예정'이에요.",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://k-player.or.kr/incheon2027"
   },
   {
@@ -782,7 +782,7 @@
     "verified": "official",
     "addedAt": "",
     "note": "공식: 11월 1일 10시부터 선착순 9,500명 접수, 11월 4일 마감 안내가 올라와 있어요. (코리아런에는 2027년 2월 접수로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://badarun.co.kr/"
   },
   {
@@ -811,7 +811,7 @@
     "verified": "none",
     "addedAt": "",
     "note": "공식 사이트가 아직 지난 대회(2026년 6월) 안내라 확인하지 못했어요.",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41971",
@@ -841,7 +841,7 @@
     "verified": "none",
     "addedAt": "",
     "note": "공식 사이트의 접수 안내가 아직 지난 대회(2025년 12월 접수) 기준이라 확인하지 못했어요.",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41967",
@@ -878,7 +878,7 @@
     "verified": "official",
     "addedAt": "",
     "note": "공식 기준 접수 기간은 1월 18일 ~ 3월 30일, 선착순 3,000명이에요. (코리아런에는 2월 22일 마감으로 적혀 있어요.)",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "imageSource": "https://soaam.runningdr.co.kr/"
   },
   {
@@ -910,7 +910,7 @@
     "verified": "none",
     "addedAt": "",
     "note": "공식 사이트가 아직 지난 대회(제23회) 안내라 확인하지 못했어요.",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41950",
@@ -938,7 +938,7 @@
     ],
     "verified": "none",
     "addedAt": "",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41236",
@@ -967,7 +967,7 @@
     "verified": "none",
     "addedAt": "",
     "note": "출처에 접수 시작일(2027-02-01)이 마감일(2026-09-30)보다 늦게 적혀 있어요. 공식 페이지에서 꼭 확인하세요.",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "korearun-41955",
@@ -995,6 +995,6 @@
     ],
     "verified": "none",
     "addedAt": "",
-    "updatedAt": "2026-12-21"
+    "updatedAt": "2026-12-22"
   }
 ]
