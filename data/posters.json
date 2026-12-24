@@ -1,6 +1,6 @@
 {
   "41236": {
-    "tried": "2026-12-11",
+    "tried": "2026-12-25",
     "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://www.chultra.kr/\", waiting until \"domcontentloaded\"\n"
   },
   "41626": {
@@ -37,7 +37,7 @@
     "note": "운영자가 직접 올린 포스터"
   },
   "41787": {
-    "tried": "2026-12-11",
+    "tried": "2026-12-25",
     "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=336\", waiti"
   },
   "41812": {
@@ -89,8 +89,8 @@
     "reason": "이미지가 아니에요"
   },
   "41918": {
-    "tried": "2026-12-11",
-    "reason": "표지로 쓸 이미지를 찾지 못했어요"
+    "tried": "2026-12-25",
+    "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"https://daegumarathon.daegu.go.kr/\", waiting until \"domcon"
   },
   "41919": {
     "page": "https://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af",
@@ -135,11 +135,11 @@
     "checked": true
   },
   "41944": {
-    "tried": "2026-12-11",
+    "tried": "2026-12-25",
     "reason": "표지로 쓸 이미지를 찾지 못했어요"
   },
   "41946": {
-    "tried": "2026-12-11",
+    "tried": "2026-12-25",
     "reason": "'latin-1' codec can't encode characters in position 11-15: ordinal not in range(256)"
   },
   "41949": {
@@ -149,7 +149,7 @@
     "checked": true
   },
   "41950": {
-    "tried": "2026-12-11",
+    "tried": "2026-12-25",
     "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://www.isunshintrail.com/\", waiting until \"domcontentl"
   },
   "41951": {
@@ -159,7 +159,7 @@
     "checked": true
   },
   "41955": {
-    "tried": "2026-12-11",
+    "tried": "2026-12-25",
     "reason": "'latin-1' codec can't encode characters in position 11-15: ordinal not in range(256)"
   },
   "41957": {
@@ -197,7 +197,7 @@
     "checked": true
   },
   "41968": {
-    "tried": "2026-12-11",
+    "tried": "2026-12-25",
     "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://amarunsb.com/\", waiting until \"domcontentloaded\"\n"
   },
   "41970": {
@@ -207,7 +207,7 @@
     "checked": true
   },
   "41971": {
-    "tried": "2026-12-11",
+    "tried": "2026-12-25",
     "reason": "Page.goto: Timeout 30000ms exceeded.\nCall log:\nnavigating to \"http://www.phrun.co.kr/\", waiting until \"domcontentloaded\""
   }
 }
